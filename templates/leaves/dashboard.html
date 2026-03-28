@@ -1,0 +1,673 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Dashboard - LeaveMS</title>
+    <link rel="stylesheet" href="{% static 'css/employee_saas.css' %}" />
+  </head>
+  <body>
+    <div class="ems-shell">
+      <aside class="ems-sidebar" aria-label="Employee navigation">
+        <div class="ems-brand">
+          <div class="ems-brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ems-brand-title">LeaveMS</div>
+            <div class="ems-brand-subtitle">Employee Leave Management</div>
+          </div>
+        </div>
+
+        <ul class="ems-nav">
+          <li>
+            <a
+              href="{% url 'employee_dashboard' %}"
+              class="{% if active_page == 'dashboard' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 10.5 12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5.5 9.5V20h13V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>HOME</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'employee_my_leave' %}"
+              class="{% if active_page == 'my_leave' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v9A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>MY LEAVE</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'employee_calendar' %}"
+              class="{% if active_page == 'calendar' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>CALENDAR</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'employee_requests' %}"
+              class="{% if active_page == 'requests' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>REQUESTS</span>
+            </a>
+          </li>
+        </ul>
+
+      </aside>
+
+      <main class="ems-main">
+        <div class="ems-topbar">
+          <div>
+            <div class="ems-top-title" style="font-size:24px; font-weight:900;">Employee Dashboard</div>
+            <div class="ems-top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Employee' }}" data-role-id="{{ role_id|default:'N/A' }}">
+              {{ greeting_line|default:"Welcome!" }}
+            </div>
+          </div>
+          <div class="ems-top-icons" aria-hidden="true">
+            <div class="ems-icon-btn" title="Notifications" data-notification-bell>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2Z" fill="#1E3A8A"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" fill="#1E3A8A" opacity="0.15"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" stroke="#1E3A8A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="ems-profile-menu" aria-label="Employee profile menu">
+              <button type="button" class="ems-profile-trigger" id="employeeProfileTrigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="ems-profile-meta">
+                  <span class="ems-profile-name">{{ username }}</span>
+                  <span class="ems-profile-role">Employee</span>
+                </span>
+              </button>
+              <div id="employeeProfileMenu" class="ems-profile-dropdown hidden" role="menu">
+                <a href="{% url 'employee_profile' %}" class="ems-profile-item" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Profile</span></a>
+                <div style="height:1px; background:rgba(11,46,87,0.08); margin:6px 0;"></div>
+                <a href="{% url 'logout' %}" class="ems-profile-item" style="color:#c2410c; font-weight:700;" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4.5h3.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5 5.5 12 10 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Logout</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="csrfForm" style="display:none">{% csrf_token %}</div>
+
+        <div class="ems-content">
+          <div class="ems-page-title">Welcome, {{ username }}</div>
+
+          <div class="ems-grid-2">
+            <section class="ems-card" aria-label="Leave balance">
+              <h3>Leave Balance</h3>
+              <div class="ems-leave-row">
+                <span>Earned (EL)</span>
+                <span>{{ leave_balances.EL.remaining_days }}</span>
+              </div>
+              <div class="ems-leave-row">
+                <span>Sick (ML)</span>
+                <span>{{ leave_balances.ML.remaining_days }}</span>
+              </div>
+              <div class="ems-leave-row">
+                <span>Casual (CL)</span>
+                <span>{{ leave_balances.CL.remaining_days }}</span>
+              </div>
+            </section>
+
+            <section class="ems-card" aria-label="Recent requests">
+              <h3>Recent Requests</h3>
+              <div style="font-size:13px; font-weight:800; color:rgba(11,46,87,0.65); margin-top:-6px;">
+                Showing latest 5
+              </div>
+              <div class="ems-table-wrap" style="margin-top:14px;">
+                <table class="ems-table" aria-label="Recent requests table">
+                  <thead>
+                    <tr>
+                      <th>Leave</th>
+                      <th>Date Range</th>
+                      <th>Days</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentRequestsBody"></tbody>
+                </table>
+              </div>
+              <div id="recentEmpty" class="muted" style="color:rgba(11,46,87,0.65); font-weight:800; margin-top:10px;"></div>
+            </section>
+          </div>
+
+          <div style="margin-top:18px;">
+            <section class="ems-card" aria-label="Quick actions board">
+              <h3>Quick Actions</h3>
+              <div class="ems-quick-board">
+                <a href="#" class="ems-quick-tile" aria-label="Apply leave" id="openApplyModal">
+                  <span class="ems-quick-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                      <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="ems-quick-text">Apply Leave</span>
+                </a>
+
+                <a href="#" class="ems-quick-tile" aria-label="View leave policy details" id="openPolicyModal">
+                  <span class="ems-quick-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="ems-quick-text">View Policy</span>
+                </a>
+
+                <a href="{% url 'employee_requests' %}" class="ems-quick-tile" aria-label="Open my leave requests">
+                  <span class="ems-quick-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <span class="ems-quick-text">My Requests</span>
+                </a>
+              </div>
+            </section>
+          </div>
+
+          <div style="margin-top:18px;">
+            <section class="ems-card" aria-label="Upcoming holidays">
+              <div class="ems-holiday-head">
+                <h3 style="margin:0;">📅 Upcoming Holidays</h3>
+                <span style="margin-left:auto; font-size:11px; color:rgba(11,46,87,0.5); font-weight:700;">{{ holiday_year }}</span>
+              </div>
+              {% if next_holiday_monthly %}
+                <div class="ems-holiday-next" style="margin-top:10px;">
+                  <div style="font-size:11px; font-weight:800; color:rgba(11,46,87,0.62); text-transform:uppercase; letter-spacing:0.04em;">Next Holiday</div>
+                  <div style="margin-top:4px; font-size:14px; font-weight:900; color:rgba(11,46,87,0.94);">{{ next_holiday_monthly.name }}</div>
+                  <div style="margin-top:2px; font-size:12px; color:rgba(11,46,87,0.64);">{{ next_holiday_monthly.formatted_date }} • {{ next_holiday_monthly.days_remaining }} day(s) left</div>
+                </div>
+              {% endif %}
+              {% if upcoming_holidays %}
+                <div class="ems-holiday-months-grid" style="margin-top:12px;">
+                  <div class="ems-holiday-month-block">
+                    <div class="ems-holiday-month-title">
+                      {{ holiday_window.current_month.name }} {{ holiday_window.current_month.year }}
+                    </div>
+                    {% if holiday_window.current_month.holidays %}
+                      <div class="ems-holiday-grid">
+                        {% for holiday in holiday_window.current_month.holidays %}
+                          <article class="ems-holiday-tile {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                            <div class="ems-holiday-tile-top">
+                              <div class="ems-holiday-name">{{ holiday.name }}</div>
+                              <span class="ems-holiday-pill {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                                {% if holiday.days_until == 0 %}TODAY{% elif holiday.days_until == 1 %}TMRW{% else %}{{ holiday.days_until }}d{% endif %}
+                              </span>
+                            </div>
+                            <div class="ems-holiday-meta">{{ holiday.day_name }}, {{ holiday.formatted_date }}</div>
+                            {% if holiday.description %}
+                              <div class="ems-holiday-note">{{ holiday.description }}</div>
+                            {% endif %}
+                          </article>
+                        {% endfor %}
+                      </div>
+                    {% else %}
+                      <div class="ems-holiday-empty">No more holidays this month.</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="ems-holiday-month-block">
+                    <div class="ems-holiday-month-title">
+                      {{ holiday_window.next_month.name }} {{ holiday_window.next_month.year }}
+                    </div>
+                    {% if holiday_window.next_month.holidays %}
+                      <div class="ems-holiday-grid">
+                        {% for holiday in holiday_window.next_month.holidays %}
+                          <article class="ems-holiday-tile {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                            <div class="ems-holiday-tile-top">
+                              <div class="ems-holiday-name">{{ holiday.name }}</div>
+                              <span class="ems-holiday-pill {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                                {% if holiday.days_until == 0 %}TODAY{% elif holiday.days_until == 1 %}TMRW{% else %}{{ holiday.days_until }}d{% endif %}
+                              </span>
+                            </div>
+                            <div class="ems-holiday-meta">{{ holiday.day_name }}, {{ holiday.formatted_date }}</div>
+                            {% if holiday.description %}
+                              <div class="ems-holiday-note">{{ holiday.description }}</div>
+                            {% endif %}
+                          </article>
+                        {% endfor %}
+                      </div>
+                    {% else %}
+                      <div class="ems-holiday-empty">No holidays next month.</div>
+                    {% endif %}
+                  </div>
+                </div>
+              {% else %}
+                <div style="color:rgba(11,46,87,0.65); padding:12px; text-align:center;">No upcoming holidays in the next 60 days</div>
+              {% endif %}
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="policyModalOverlay" class="ems-modal-overlay hidden ems-policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+      <div class="ems-modal" style="width:860px; max-width:calc(100vw - 28px);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;">
+          <div class="ems-modal-title" id="policyModalTitle">Leave Policy (India Baseline)</div>
+          <button type="button" class="ems-icon-trash" id="closePolicyModal" aria-label="Close policy window" style="width:34px; height:34px; border-color:rgba(11,46,87,0.14); color:rgba(11,46,87,0.72); background:rgba(11,46,87,0.06);">✕</button>
+        </div>
+        <div class="ems-modal-details" style="margin-bottom:10px;">Policy values are synced from database defaults and displayed here for quick reference.</div>
+        <div class="ems-policy-grid" style="margin-top:8px; max-height:60vh; overflow:auto; padding-right:4px;">
+          {% for policy in leave_policy_rows %}
+            <article class="ems-policy-row">
+              <div class="ems-policy-top">
+                <span class="ems-policy-code">{{ policy.code }}</span>
+                <span class="ems-policy-name">{{ policy.name }}</span>
+              </div>
+              <div class="ems-policy-meta" style="margin-top:4px;">
+                Category: <strong>{{ policy.category }}</strong> | Sub-category: <strong>{{ policy.sub_category }}</strong>
+              </div>
+              <div class="ems-policy-meta">{{ policy.description }}</div>
+              <div class="ems-policy-values">
+                <span>Default: <strong>{{ policy.default_balance_days }}</strong> day(s)</span>
+                <span>Accrual: <strong>{{ policy.accrual_per_month_days }}</strong> / month</span>
+              </div>
+            </article>
+          {% empty %}
+            <div class="ems-holiday-empty">Policy data unavailable.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div id="applyModalOverlay" class="ems-modal-overlay hidden ems-policy-modal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+      <div class="ems-modal" style="width:700px; max-width:calc(100vw - 28px);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;">
+          <div class="ems-modal-title" id="applyModalTitle">Apply Leave</div>
+          <button type="button" class="ems-icon-trash" id="closeApplyModal" aria-label="Close apply leave window" style="width:34px; height:34px; border-color:rgba(11,46,87,0.14); color:rgba(11,46,87,0.72); background:rgba(11,46,87,0.06);">✕</button>
+        </div>
+        <form id="quickApplyForm" class="ems-form" novalidate>
+          <div class="ems-apply-employee" style="margin-bottom:8px;">
+            <div>
+              <label for="quickEmployeeName">Name</label>
+              <input id="quickEmployeeName" class="ems-input" type="text" value="{{ greeting_name|default:username }}" readonly />
+            </div>
+            <div>
+              <label for="quickEmployeeId">Employee ID</label>
+              <input id="quickEmployeeId" class="ems-input" type="text" value="{{ role_id|default:'N/A' }}" readonly />
+            </div>
+            <div>
+              <label for="quickDesignation">Designation</label>
+              <input id="quickDesignation" class="ems-input" type="text" placeholder="Enter your designation" required />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label for="quickLeaveType">Leave Type</label>
+              <select id="quickLeaveType" class="ems-select" required></select>
+              <div id="quickLeaveBalanceHint" class="ems-apply-hint">Select leave type to view remaining balance.</div>
+            </div>
+            <div>
+              <label for="quickDurationType">Leave Duration Type</label>
+              <select id="quickDurationType" class="ems-select" required>
+                <option value="full">Full Day</option>
+                <option value="half">Half Day</option>
+                <option value="long" selected>Long Duration</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+            <div>
+              <label for="quickStartDate">From Date</label>
+              <input id="quickStartDate" class="ems-input" type="date" required />
+            </div>
+            <div>
+              <label for="quickEndDate">To Date</label>
+              <input id="quickEndDate" class="ems-input" type="date" required />
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <label for="quickReason">Reason</label>
+            <textarea id="quickReason" class="ems-textarea" rows="2" required placeholder="Reason"></textarea>
+          </div>
+          <div class="ems-apply-duration" style="margin-top:8px;">Total Days: <strong id="quickDuration">0</strong></div>
+          <div id="quickValidationBox" class="ems-apply-errors hidden"></div>
+          <div id="quickApplyMsg" style="margin-top:10px; font-weight:900; font-size:13px; color:rgba(11,46,87,0.65);"></div>
+          <div class="ems-modal-actions" style="margin-top:10px;">
+            <button type="button" class="ems-secondary-btn" id="quickApplyCancel" style="margin-top:0; width:140px;">Cancel</button>
+            <button type="submit" class="ems-primary-btn" id="quickApplySubmit" style="margin-top:0; width:220px;">Submit Leave Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (async function () {
+        const bodyEl = document.getElementById("recentRequestsBody");
+        const emptyEl = document.getElementById("recentEmpty");
+        const profileTrigger = document.getElementById("employeeProfileTrigger");
+        const profileMenu = document.getElementById("employeeProfileMenu");
+        const policyOpenBtn = document.getElementById("openPolicyModal");
+        const policyModal = document.getElementById("policyModalOverlay");
+        const policyCloseBtn = document.getElementById("closePolicyModal");
+        const applyOpenBtn = document.getElementById("openApplyModal");
+        const applyModal = document.getElementById("applyModalOverlay");
+        const applyCloseBtn = document.getElementById("closeApplyModal");
+        const applyCancelBtn = document.getElementById("quickApplyCancel");
+        const quickApplyForm = document.getElementById("quickApplyForm");
+        const quickApplySubmit = document.getElementById("quickApplySubmit");
+        const quickLeaveType = document.getElementById("quickLeaveType");
+        const quickDurationType = document.getElementById("quickDurationType");
+        const quickStartDate = document.getElementById("quickStartDate");
+        const quickEndDate = document.getElementById("quickEndDate");
+        const quickDesignation = document.getElementById("quickDesignation");
+        const quickReason = document.getElementById("quickReason");
+        const quickDuration = document.getElementById("quickDuration");
+        const quickLeaveBalanceHint = document.getElementById("quickLeaveBalanceHint");
+        const quickValidationBox = document.getElementById("quickValidationBox");
+        const quickApplyMsg = document.getElementById("quickApplyMsg");
+        const csrfEl = document.querySelector("#csrfForm input[name='csrfmiddlewaretoken']");
+
+        if (profileTrigger && profileMenu) {
+          profileTrigger.addEventListener("click", function (e) {
+            e.preventDefault();
+            const isHidden = profileMenu.classList.contains("hidden");
+            profileMenu.classList.toggle("hidden", !isHidden);
+            profileTrigger.setAttribute("aria-expanded", isHidden ? "true" : "false");
+          });
+          document.addEventListener("click", function (e) {
+            if (profileMenu.classList.contains("hidden")) return;
+            if (profileMenu.contains(e.target) || profileTrigger.contains(e.target)) return;
+            profileMenu.classList.add("hidden");
+            profileTrigger.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        function setPolicyModal(open) {
+          if (!policyModal) return;
+          policyModal.classList.toggle("hidden", !open);
+          document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        function setApplyModal(open) {
+          if (!applyModal) return;
+          applyModal.classList.toggle("hidden", !open);
+          document.body.style.overflow = open ? "hidden" : "";
+          if (open) {
+            loadQuickLeaveTypes();
+            runQuickValidation();
+          }
+        }
+
+        if (policyOpenBtn && policyModal) {
+          policyOpenBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            setPolicyModal(true);
+          });
+          if (policyCloseBtn) {
+            policyCloseBtn.addEventListener("click", function () {
+              setPolicyModal(false);
+            });
+          }
+          policyModal.addEventListener("click", function (e) {
+            if (e.target === policyModal) setPolicyModal(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !policyModal.classList.contains("hidden")) {
+              setPolicyModal(false);
+            }
+          });
+        }
+
+        function calculateDays(startDate, endDate, durationType) {
+          if (!startDate || !endDate) return 0;
+          const start = new Date(startDate + "T00:00:00");
+          const end = new Date(endDate + "T00:00:00");
+          if (isNaN(start.getTime()) || isNaN(end.getTime()) || end < start) return 0;
+          if (durationType === "half") return 0.5;
+          if (durationType === "full") return 1;
+          return Math.floor((end.getTime() - start.getTime()) / 86400000) + 1;
+        }
+
+        function renderQuickErrors(messages) {
+          const list = [];
+          if (messages && messages.date) list.push(messages.date);
+          if (messages && messages.balance) list.push(messages.balance);
+          if (messages && messages.overlap) list.push(messages.overlap);
+          if (messages && messages.policy) list.push(messages.policy);
+          if (!list.length) {
+            quickValidationBox.classList.add("hidden");
+            quickValidationBox.innerHTML = "";
+            return;
+          }
+          quickValidationBox.classList.remove("hidden");
+          quickValidationBox.innerHTML = "<ul>" + list.map((m) => "<li>" + m + "</li>").join("") + "</ul>";
+        }
+
+        function setQuickMessage(text, isError) {
+          if (!quickApplyMsg) return;
+          quickApplyMsg.style.color = isError ? "#EF4444" : "#10B981";
+          quickApplyMsg.textContent = text || "";
+        }
+
+        function setQuickSubmitDisabled(disabled) {
+          if (!quickApplySubmit) return;
+          quickApplySubmit.disabled = !!disabled;
+          quickApplySubmit.style.opacity = disabled ? "0.75" : "1";
+          quickApplySubmit.style.cursor = disabled ? "not-allowed" : "pointer";
+        }
+
+        async function loadQuickLeaveTypes() {
+          if (!quickLeaveType) return;
+          const res = await fetch("/leaves/api/bootstrap/", { credentials: "include" });
+          const data = await res.json();
+          const types = (data && data.leave_types) ? data.leave_types : [];
+          const balances = (data && data.balances) ? data.balances : [];
+          const balanceMap = {};
+          for (const b of balances) balanceMap[String(b.leave_type_id)] = String(b.days_available);
+
+          const order = { CL: 0, EL: 1, ML: 2 };
+          const rows = types
+            .filter((t) => ["CL", "EL", "ML"].includes(String(t.category || "")))
+            .sort((a, b) => {
+              const ca = order[String(a.category || "CL")] || 0;
+              const cb = order[String(b.category || "CL")] || 0;
+              if (ca !== cb) return ca - cb;
+              return String(a.sub_category || a.name).localeCompare(String(b.sub_category || b.name));
+            });
+
+          quickLeaveType.innerHTML = "";
+          const seen = new Set();
+          for (const t of rows) {
+            const key = (String(t.category) + "|" + String(t.sub_category || t.name) + "|" + String(t.name)).toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            const opt = document.createElement("option");
+            opt.value = String(t.id);
+            opt.textContent = String(t.category || "CL") + " | " + String(t.sub_category || t.name || "");
+            opt.dataset.remaining = balanceMap[String(t.id)] || "0";
+            quickLeaveType.appendChild(opt);
+          }
+        }
+
+        async function runQuickValidation() {
+          if (!quickLeaveType) return false;
+          const leaveTypeId = quickLeaveType.value;
+          const durationType = quickDurationType ? quickDurationType.value : "long";
+          const startDate = quickStartDate.value;
+          const endDate = quickEndDate.value;
+          const designation = (quickDesignation.value || "").trim();
+          const reason = (quickReason.value || "").trim();
+          const duration = calculateDays(startDate, endDate, durationType);
+          if (quickDuration) quickDuration.textContent = String(duration);
+          const selected = quickLeaveType.options[quickLeaveType.selectedIndex];
+          if (selected && quickLeaveBalanceHint) {
+            quickLeaveBalanceHint.textContent = "Remaining balance: " + (selected.dataset.remaining || "0") + " day(s)";
+          }
+
+          if (!leaveTypeId || !startDate || !endDate || !designation || !reason || duration <= 0) {
+            renderQuickErrors({ date: "Complete leave type, date range and reason." });
+            setQuickSubmitDisabled(true);
+            return false;
+          }
+
+          if ((durationType === "full" || durationType === "half") && startDate !== endDate) {
+            renderQuickErrors({ date: "For Full Day or Half Day leave, From and To date must be the same." });
+            setQuickSubmitDisabled(true);
+            return false;
+          }
+
+          const qs = new URLSearchParams({
+            leave_type_id: leaveTypeId,
+            start_date: startDate,
+            end_date: endDate,
+            duration_type: durationType,
+          });
+          const res = await fetch("/leaves/api/validate-leave/?" + qs.toString(), { credentials: "include" });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            renderQuickErrors({ date: data.error || "Validation failed." });
+            setQuickSubmitDisabled(true);
+            return false;
+          }
+
+          renderQuickErrors(data.messages || {});
+          setQuickSubmitDisabled(!data.valid);
+          return !!data.valid;
+        }
+
+        if (applyOpenBtn && applyModal) {
+          applyOpenBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            setApplyModal(true);
+          });
+          if (applyCloseBtn) applyCloseBtn.addEventListener("click", () => setApplyModal(false));
+          if (applyCancelBtn) applyCancelBtn.addEventListener("click", () => setApplyModal(false));
+          applyModal.addEventListener("click", function (e) {
+            if (e.target === applyModal) setApplyModal(false);
+          });
+        }
+
+        [quickLeaveType, quickDurationType, quickStartDate, quickEndDate].forEach((el) => {
+          if (el) el.addEventListener("change", runQuickValidation);
+        });
+        if (quickDesignation) quickDesignation.addEventListener("input", runQuickValidation);
+        if (quickReason) quickReason.addEventListener("input", runQuickValidation);
+
+        if (quickApplyForm) {
+          quickApplyForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const valid = await runQuickValidation();
+            if (!valid) {
+              setQuickMessage("Please resolve validation errors.", true);
+              return;
+            }
+            try {
+              setQuickSubmitDisabled(true);
+              quickApplySubmit.textContent = "Submitting...";
+              const res = await fetch("/leaves/api/requests/create/", {
+                method: "POST",
+                credentials: "include",
+                headers: {
+                  "Content-Type": "application/json",
+                  "X-CSRFToken": csrfEl ? csrfEl.value : "",
+                },
+                body: JSON.stringify({
+                  leave_type_id: Number(quickLeaveType.value),
+                  duration_type: quickDurationType ? quickDurationType.value : "long",
+                  start_date: quickStartDate.value,
+                  end_date: quickEndDate.value,
+                  designation: (quickDesignation.value || "").trim(),
+                  notes: (quickReason.value || "").trim(),
+                }),
+              });
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) throw new Error(data.error || "Unable to submit request.");
+              setQuickMessage("Leave request submitted successfully. Status: Pending.", false);
+              setTimeout(function () {
+                setApplyModal(false);
+                window.location.href = "{% url 'employee_requests' %}";
+              }, 900);
+            } catch (err) {
+              setQuickMessage(err.message || String(err), true);
+            } finally {
+              quickApplySubmit.textContent = "Submit Leave Request";
+            }
+          });
+        }
+
+        function statusBadge(status) {
+          const map = {
+            pending: "pending",
+            active: "active",
+            completed: "completed",
+            cancelled: "cancelled",
+            rejected: "rejected",
+          };
+          const normalized = String(status || "").toLowerCase();
+          const cls = map[normalized] || "";
+          const label = normalized ? normalized.replace(/^./, (c) => c.toUpperCase()) : "";
+          return `<span class="ems-badge ${cls}">${label}</span>`;
+        }
+
+
+        try {
+          const reqRes = await fetch("/leaves/api/requests/", { credentials: "include" });
+          const data = await reqRes.json();
+          const requests = (data && data.requests) ? data.requests : [];
+          const latest = requests.slice(0, 5);
+          if (!latest.length) {
+            emptyEl.textContent = "No recent requests.";
+            return;
+          }
+          emptyEl.textContent = "";
+          for (const r of latest) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${r.leave_type_name || ""}</td>
+              <td>${r.start_date || ""} - ${r.end_date || ""}</td>
+              <td>${r.requested_days || ""}</td>
+              <td>${statusBadge(r.status)}</td>
+            `;
+            bodyEl.appendChild(tr);
+          }
+        } catch (e) {
+          emptyEl.textContent = "Unable to load recent requests.";
+        }
+
+      })();
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+  </body>
+</html>

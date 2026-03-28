@@ -1,0 +1,180 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Profile - LeaveMS</title>
+    <link rel="stylesheet" href="{% static 'css/employee_saas.css' %}" />
+  </head>
+  <body>
+    <div class="ems-shell">
+      <aside class="ems-sidebar" aria-label="Admin navigation">
+        <div class="ems-brand">
+          <div class="ems-brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ems-brand-title">LeaveMS</div>
+            <div class="ems-brand-subtitle">HR Admin Portal</div>
+          </div>
+        </div>
+
+        <ul class="ems-nav">
+          <li>
+            <a href="{% url 'admin_dashboard' %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_approvals' %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Approvals</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_calendar' %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Leave Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_reports' %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 19.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="m7 14 3-3 2.5 2.5L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="ems-main">
+        <div class="ems-topbar">
+          <div>
+            <div class="ems-top-title" style="font-size:24px; font-weight:900;">Admin Profile</div>
+            <div class="ems-top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Admin' }}" data-role-id="{{ role_id|default:'N/A' }}">{{ greeting_line|default:"Welcome!" }}</div>
+          </div>
+          <div class="ems-top-icons" aria-hidden="true">
+            <div class="ems-icon-btn" title="Notifications" data-notification-bell>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2Z" fill="#1E3A8A"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" fill="#1E3A8A" opacity="0.15"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" stroke="#1E3A8A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="ems-profile-menu" aria-label="Admin profile menu">
+              <button type="button" class="ems-profile-trigger" id="adminProfileTrigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="ems-profile-meta">
+                  <span class="ems-profile-name">{{ username }}</span>
+                  <span class="ems-profile-role">Admin</span>
+                </span>
+              </button>
+              <div id="adminProfileMenu" class="ems-profile-dropdown hidden" role="menu">
+                <a href="{% url 'admin_profile' %}" class="ems-profile-item" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Profile</span></a>
+                <div style="height:1px; background:rgba(11,46,87,0.08); margin:6px 0;"></div>
+                <a href="{% url 'logout' %}" class="ems-profile-item" style="color:#c2410c; font-weight:700;" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4.5h3.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5 5.5 12 10 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Logout</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ems-content">
+          <div class="ems-grid-2">
+            <section class="ems-card">
+              <h3>Account</h3>
+              <div style="margin-top:10px; font-weight:600; color:rgba(11,46,87,0.75);">
+                <div style="padding:10px 0; border-bottom:1px solid rgba(11,46,87,0.06);">
+                  <span class="muted" style="font-weight:500; text-transform:uppercase; font-size:12px;">Admin ID</span><br />
+                  <span style="font-weight:700;">{{ user_employee_id|default:"-" }}</span>
+                </div>
+                <div style="padding:10px 0; border-bottom:1px solid rgba(11,46,87,0.06);">
+                  <span class="muted" style="font-weight:500; text-transform:uppercase; font-size:12px;">Name</span><br />
+                  <span style="font-weight:700;">{{ admin_details.name }}</span>
+                </div>
+                <div style="padding:10px 0; border-bottom:1px solid rgba(11,46,87,0.06);">
+                  <span class="muted" style="font-weight:500; text-transform:uppercase; font-size:12px;">Email</span><br />
+                  <span style="font-weight:700;">{{ admin_details.email|default:"-" }}</span>
+                </div>
+                <div style="padding:10px 0; border-bottom:1px solid rgba(11,46,87,0.06);">
+                  <span class="muted" style="font-weight:500; text-transform:uppercase; font-size:12px;">Role</span><br />
+                  <span style="font-weight:700;">{{ admin_details.role }}</span>
+                </div>
+                <div style="padding:10px 0;">
+                  <span class="muted" style="font-weight:500; text-transform:uppercase; font-size:12px;">Last Login</span><br />
+                  <span style="font-weight:700;">{{ admin_details.last_login|default:"-" }}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="ems-card">
+              <h3>Quick Actions</h3>
+              <div style="display:grid; gap:10px; margin-top:12px;">
+                <a href="{% url 'password_change' %}" class="ems-secondary-btn" style="margin-top:0; height:44px;">Change Password</a>
+                <a href="{% url 'admin_approvals' %}" class="ems-secondary-btn" style="margin-top:0; height:44px;">Manage Employees</a>
+                <a href="{% url 'admin_reports' %}" class="ems-secondary-btn" style="margin-top:0; height:44px;">View Reports</a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="csrfForm" style="display:none">{% csrf_token %}</div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const profileTrigger = document.getElementById("adminProfileTrigger");
+        const profileMenu = document.getElementById("adminProfileMenu");
+
+        if (profileTrigger && profileMenu) {
+          profileTrigger.addEventListener("click", function (e) {
+            e.preventDefault();
+            const isHidden = profileMenu.classList.contains("hidden");
+            profileMenu.classList.toggle("hidden", !isHidden);
+            profileTrigger.setAttribute("aria-expanded", isHidden ? "true" : "false");
+          });
+          document.addEventListener("click", function (e) {
+            if (profileMenu.classList.contains("hidden")) return;
+            if (profileMenu.contains(e.target) || profileTrigger.contains(e.target)) return;
+            profileMenu.classList.add("hidden");
+            profileTrigger.setAttribute("aria-expanded", "false");
+          });
+        }
+      })();
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+  </body>
+</html>

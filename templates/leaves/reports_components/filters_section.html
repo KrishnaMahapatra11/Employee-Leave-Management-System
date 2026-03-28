@@ -1,0 +1,53 @@
+<section class="ems-card ems-mt-14" aria-label="Analytics filters">
+  <h3 class="ems-h3-tight">Filters</h3>
+  <form id="analyticsFiltersForm" class="ems-form reports-compact-form" onsubmit="return false;">
+    <div class="reports-filter-grid">
+      <div class="reports-field reports-field-wide">
+        <label for="reportFilterEmployee">Employee</label>
+        <select id="reportFilterEmployee" class="ems-select">
+          <option value="">All Employees</option>
+          {% for user in report_users %}
+            <option value="{{ user.id }}">
+              {% if user.employee_id %}{{ user.employee_id }} - {% endif %}{{ user.name|default:user.username }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="reports-field">
+        <label for="reportFilterStartDate">Date Range (Start)</label>
+        <input id="reportFilterStartDate" class="ems-input" type="date" />
+      </div>
+
+      <div class="reports-field">
+        <label for="reportFilterEndDate">Date Range (End)</label>
+        <input id="reportFilterEndDate" class="ems-input" type="date" />
+      </div>
+
+      <div class="reports-field">
+        <label for="reportFilterLeaveType">Leave Type</label>
+        <select id="reportFilterLeaveType" class="ems-select">
+          <option value="">All Types</option>
+          <option value="CL">Casual (CL)</option>
+          <option value="EL">Earned (EL)</option>
+          <option value="ML">Medical (ML)</option>
+        </select>
+      </div>
+
+      <div class="reports-field">
+        <label for="reportFilterStatus">Status</label>
+        <select id="reportFilterStatus" class="ems-select">
+          <option value="">All</option>
+          <option value="approved">Approved</option>
+          <option value="pending">Pending</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="ems-action-row">
+      <button type="button" id="reportApplyFiltersBtn" class="ems-primary-btn ems-btn-inline">Apply Filters</button>
+      <button type="button" id="reportResetFiltersBtn" class="ems-secondary-btn ems-btn-inline">Reset</button>
+    </div>
+  </form>
+</section>

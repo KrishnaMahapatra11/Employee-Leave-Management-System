@@ -1,0 +1,494 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reports - LeaveMS</title>
+    <link rel="stylesheet" href="{% static 'css/employee_saas.css' %}" />
+  </head>
+  <body class="ems-dense-page">
+    <div class="ems-shell">
+      <aside class="ems-sidebar ems-sidebar-employee" aria-label="Employee navigation">
+        <div class="ems-brand">
+          <div class="ems-brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ems-brand-title">LeaveMS</div>
+            <div class="ems-brand-subtitle">Employee Leave Management</div>
+          </div>
+        </div>
+
+        <ul class="ems-nav">
+          <li>
+            <a
+              href="{% url 'employee_dashboard' %}"
+              class="{% if active_page == 'dashboard' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 10.5 12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5.5 9.5V20h13V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>HOME</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'employee_my_leave' %}"
+              class="{% if active_page == 'my_leave' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v9A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-11Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>MY LEAVE</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'employee_calendar' %}"
+              class="{% if active_page == 'calendar' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>CALENDAR</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'employee_requests' %}"
+              class="{% if active_page == 'requests' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>REQUESTS</span>
+            </a>
+          </li>
+        </ul>
+
+      </aside>
+
+      <main class="ems-main">
+        <div class="ems-topbar">
+          <div>
+            <div class="ems-top-title ems-top-title-sm">Reports</div>
+            <div class="ems-top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Employee' }}" data-role-id="{{ role_id|default:'N/A' }}">
+              {{ greeting_line|default:"Welcome!" }}
+            </div>
+          </div>
+          <div class="ems-top-icons" aria-hidden="true">
+            <div class="ems-icon-btn" title="Notifications" data-notification-bell>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2Z" fill="#1E3A8A"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" fill="#1E3A8A" opacity="0.15"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" stroke="#1E3A8A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="ems-profile-menu" aria-label="Employee profile menu">
+              <button type="button" class="ems-profile-trigger" id="employeeProfileTrigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="ems-profile-meta">
+                  <span class="ems-profile-name">{{ username }}</span>
+                  <span class="ems-profile-role">Employee</span>
+                </span>
+              </button>
+              <div id="employeeProfileMenu" class="ems-profile-dropdown hidden" role="menu">
+                <a href="{% url 'employee_profile' %}" class="ems-profile-item" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Profile</span></a>
+                <div class="ems-divider-subtle"></div>
+                <a href="{% url 'logout' %}" class="ems-profile-item ems-profile-item-logout" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4.5h3.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5 5.5 12 10 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Logout</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ems-content">
+          <div class="ems-stat-row">
+            <section class="ems-card ems-stat-card">
+              <h3 class="ems-h3-tight">Total Leaves</h3>
+              <div class="ems-stat-value" id="sumTotalLeaves">0</div>
+            </section>
+            <section class="ems-card ems-stat-card">
+              <h3 class="ems-h3-tight">Leave Days</h3>
+              <div class="ems-stat-value" id="sumLeaveDays">0</div>
+            </section>
+            <section class="ems-card ems-stat-card-full">
+              <h3 class="ems-h3-tight">Total Users</h3>
+              <div class="ems-stat-value" id="sumTotalUsers">0</div>
+            </section>
+          </div>
+
+          <div class="ems-mt-18">
+            <section class="ems-card">
+              <h3 class="ems-h3-tight">Filters</h3>
+              <form id="filterForm" class="ems-form">
+                <label for="filterUser">User</label>
+                <select id="filterUser" class="ems-select"></select>
+
+                <label for="filterStartDate">Date Range (Start)</label>
+                <input id="filterStartDate" class="ems-input" type="date" />
+
+                <label for="filterEndDate">Date Range (End)</label>
+                <input id="filterEndDate" class="ems-input" type="date" />
+
+                <label for="filterLeaveType">Leave Type</label>
+                <select id="filterLeaveType" class="ems-select"></select>
+
+                <label for="filterDuration">Duration</label>
+                <select id="filterDuration" class="ems-select">
+                  <option value="">All</option>
+                  <option value="full">Full Day</option>
+                  <option value="half">Half Day</option>
+                  <option value="long">Long Duration</option>
+                </select>
+
+                <label for="filterStatus">Status</label>
+                <select id="filterStatus" class="ems-select">
+                  <option value="">All</option>
+                  <option value="pending">Pending</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+
+                <label for="sortBy">Sorting</label>
+                <select id="sortBy" class="ems-select">
+                  <option value="date" selected>Date</option>
+                  <option value="user">User</option>
+                  <option value="leave_type">Leave Type</option>
+                  <option value="status">Status</option>
+                </select>
+
+                <label for="sortOrder">Sort Order</label>
+                <select id="sortOrder" class="ems-select">
+                  <option value="desc" selected>Descending</option>
+                  <option value="asc">Ascending</option>
+                </select>
+
+                <div class="ems-action-row">
+                  <button class="ems-primary-btn ems-btn-inline" type="button" id="applyFiltersBtn">Apply Filters</button>
+                  <button class="ems-secondary-btn ems-btn-inline" type="button" id="exportCsvBtn">Export CSV</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <div class="ems-mt-18">
+            <section class="ems-card">
+              <h3 class="ems-h3-tight">Leave History</h3>
+              <div class="ems-table-wrap ems-table-gap-top">
+                <table class="ems-table" id="historyTable">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Day</th>
+                      <th>User</th>
+                      <th>Leave Type</th>
+                      <th>Duration</th>
+                      <th>Status</th>
+                      <th>Notes</th>
+                      <th class="ems-th-action"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyBody"></tbody>
+                </table>
+              </div>
+              <div id="historyEmpty" class="muted ems-history-empty-note"></div>
+            </section>
+          </div>
+        </div>
+
+        <div id="csrfForm" class="hidden">{% csrf_token %}</div>
+
+        <div id="deleteModalOverlay" class="ems-modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Confirm delete">
+          <div class="ems-modal">
+            <div class="ems-modal-title">Confirm Permanent Deletion</div>
+            <div class="ems-modal-text muted ems-modal-text-top">Deletion is permanent.</div>
+            <div class="ems-modal-details ems-modal-details-top">
+              <div><span class="muted ems-fw-900">User:</span> <span id="delUser"></span></div>
+              <div><span class="muted ems-fw-900">Date:</span> <span id="delDate"></span></div>
+              <div><span class="muted ems-fw-900">Leave Type:</span> <span id="delType"></span></div>
+              <div><span class="muted ems-fw-900">Duration:</span> <span id="delDuration"></span></div>
+            </div>
+            <div class="ems-modal-actions">
+              <button type="button" class="ems-secondary-btn ems-btn-inline ems-btn-fixed-160" id="delCancel">Cancel</button>
+              <button type="button" class="ems-danger-btn ems-btn-inline ems-btn-fixed-160" id="delConfirm">Delete</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const profileTrigger = document.getElementById("employeeProfileTrigger");
+        const profileMenu = document.getElementById("employeeProfileMenu");
+        const csrfEl = document.querySelector("#csrfForm input[name='csrfmiddlewaretoken']");
+        const historyBody = document.getElementById("historyBody");
+        const historyEmpty = document.getElementById("historyEmpty");
+        const filterForm = document.getElementById("filterForm");
+
+        const sumTotalLeaves = document.getElementById("sumTotalLeaves");
+        const sumLeaveDays = document.getElementById("sumLeaveDays");
+        const sumTotalUsers = document.getElementById("sumTotalUsers");
+
+        const filterUser = document.getElementById("filterUser");
+        const filterStartDate = document.getElementById("filterStartDate");
+        const filterEndDate = document.getElementById("filterEndDate");
+        const filterLeaveType = document.getElementById("filterLeaveType");
+        const filterDuration = document.getElementById("filterDuration");
+        const filterStatus = document.getElementById("filterStatus");
+        const sortBy = document.getElementById("sortBy");
+        const sortOrder = document.getElementById("sortOrder");
+
+        const applyFiltersBtn = document.getElementById("applyFiltersBtn");
+        const exportCsvBtn = document.getElementById("exportCsvBtn");
+
+        const modalOverlay = document.getElementById("deleteModalOverlay");
+        const delConfirmBtn = document.getElementById("delConfirm");
+        const delCancelBtn = document.getElementById("delCancel");
+        const delUserEl = document.getElementById("delUser");
+        const delDateEl = document.getElementById("delDate");
+        const delTypeEl = document.getElementById("delType");
+        const delDurationEl = document.getElementById("delDuration");
+
+        let pendingDeleteId = null;
+
+        if (profileTrigger && profileMenu) {
+          profileTrigger.addEventListener("click", function (e) {
+            e.preventDefault();
+            const isHidden = profileMenu.classList.contains("hidden");
+            profileMenu.classList.toggle("hidden", !isHidden);
+            profileTrigger.setAttribute("aria-expanded", isHidden ? "true" : "false");
+          });
+          document.addEventListener("click", function (e) {
+            if (profileMenu.classList.contains("hidden")) return;
+            if (profileMenu.contains(e.target) || profileTrigger.contains(e.target)) return;
+            profileMenu.classList.add("hidden");
+            profileTrigger.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        function durationLabel(durationType, requestedDays) {
+          const d = String(durationType || "").toLowerCase();
+          if (d === "half") return `Half Day (${requestedDays || ""})`;
+          if (d === "full") return `Full Day (${requestedDays || ""})`;
+          return `Long Duration (${requestedDays || ""})`;
+        }
+
+        function statusBadge(status) {
+          const s = String(status || "").toLowerCase();
+          const map = {
+            pending: "pending",
+            active: "active",
+            completed: "completed",
+            cancelled: "cancelled",
+            rejected: "rejected",
+          };
+          const cls = map[s] || "";
+          const label = s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+          return `<span class="ems-badge ${cls}">${label}</span>`;
+        }
+
+        function buildQuery() {
+          const params = new URLSearchParams();
+
+          const userVal = filterUser ? filterUser.value : "";
+          if (userVal) params.set("user_id", userVal);
+
+          if (filterStartDate && filterStartDate.value) params.set("start_date", filterStartDate.value);
+          if (filterEndDate && filterEndDate.value) params.set("end_date", filterEndDate.value);
+          if (filterLeaveType && filterLeaveType.value) params.set("leave_type_id", filterLeaveType.value);
+          if (filterDuration && filterDuration.value) params.set("duration_type", filterDuration.value);
+          if (filterStatus && filterStatus.value) params.set("status", filterStatus.value);
+
+          params.set("sort_by", sortBy ? sortBy.value : "date");
+          params.set("order", sortOrder ? sortOrder.value : "desc");
+
+          return params;
+        }
+
+        function hideModal() {
+          modalOverlay.classList.add("hidden");
+          pendingDeleteId = null;
+        }
+
+        function showModal(details) {
+          delUserEl.textContent = details.userUsername || "";
+          delDateEl.textContent = details.date || "";
+          delTypeEl.textContent = details.leaveTypeName || "";
+          delDurationEl.textContent = details.durationLabel || "";
+          pendingDeleteId = details.requestId;
+          modalOverlay.classList.remove("hidden");
+        }
+
+        async function fetchMetaAndInit() {
+          const metaRes = await fetch("/leaves/api/reports/meta/", { credentials: "include" });
+          const meta = await metaRes.json();
+
+          // Users
+          if (meta && Array.isArray(meta.users) && filterUser) {
+            filterUser.innerHTML = "";
+            for (const u of meta.users) {
+              const opt = document.createElement("option");
+              opt.value = String(u.id);
+              opt.textContent = u.username;
+              filterUser.appendChild(opt);
+            }
+          }
+
+          // Leave types
+          if (meta && Array.isArray(meta.leave_types) && filterLeaveType) {
+            filterLeaveType.innerHTML = "";
+            const allOpt = document.createElement("option");
+            allOpt.value = "";
+            allOpt.textContent = "All";
+            filterLeaveType.appendChild(allOpt);
+            for (const t of meta.leave_types) {
+              const opt = document.createElement("option");
+              opt.value = String(t.id);
+              opt.textContent = t.name;
+              filterLeaveType.appendChild(opt);
+            }
+          }
+        }
+
+        async function loadReports() {
+          historyBody.innerHTML = "";
+          historyEmpty.textContent = "";
+
+          const query = buildQuery();
+          const res = await fetch(`/leaves/api/reports/data/?${query.toString()}`, { credentials: "include" });
+          const data = await res.json();
+
+          sumTotalLeaves.textContent = data.summary?.total_leaves ?? 0;
+          sumLeaveDays.textContent = data.summary?.leave_days ?? 0;
+          sumTotalUsers.textContent = data.summary?.total_users ?? 0;
+
+          const rows = data.rows || [];
+          if (!rows.length) {
+            historyEmpty.textContent = "No records found.";
+            return;
+          }
+
+          for (const r of rows) {
+            const canDelete = r.status === "pending" || r.status === "rejected";
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${r.date || ""}</td>
+              <td>${r.day || ""}</td>
+              <td>${r.user_username || ""}</td>
+              <td>${r.leave_type_name || ""}</td>
+              <td>${durationLabel(r.duration_type, r.duration_requested_days)}</td>
+              <td>${statusBadge(r.status)}</td>
+              <td>${r.notes || ""}</td>
+              <td>
+                ${
+                  canDelete
+                    ? `<button class="ems-icon-trash" type="button" title="Delete" data-delete-id="${r.id}" aria-label="Delete leave request">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          <path d="M10 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          <path d="M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                          <path d="M6 7l1-3h10l1 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M8 7v14h8V7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </button>`
+                    : ``
+                }
+              </td>
+            `;
+            historyBody.appendChild(tr);
+          }
+        }
+
+        historyBody.addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-delete-id]");
+          if (!btn) return;
+
+          const requestId = Number(btn.dataset.deleteId);
+          // Find row data from current table cell order by re-fetching one record is overkill;
+          // instead, use the row text to locate values for display.
+          const row = btn.closest("tr");
+          if (!row) return;
+          const cells = row.querySelectorAll("td");
+          if (!cells || cells.length < 7) return;
+
+          showModal({
+            requestId,
+            userUsername: cells[2].textContent.trim(),
+            date: cells[0].textContent.trim(),
+            leaveTypeName: cells[3].textContent.trim(),
+            durationLabel: cells[4].textContent.trim(),
+          });
+        });
+
+        delCancelBtn.addEventListener("click", hideModal);
+        modalOverlay.addEventListener("click", function (e) {
+          if (e.target === modalOverlay) hideModal();
+        });
+
+        delConfirmBtn.addEventListener("click", async function () {
+          if (!pendingDeleteId) return;
+          try {
+            const res = await fetch("/leaves/api/requests/delete/", {
+              method: "POST",
+              credentials: "include",
+              headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfEl ? csrfEl.value : "",
+              },
+              body: JSON.stringify({ request_id: pendingDeleteId }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || "Delete failed");
+
+            hideModal();
+            await loadReports();
+          } catch (err) {
+            historyEmpty.textContent = err.message || String(err);
+          }
+        });
+
+        applyFiltersBtn.addEventListener("click", async function () {
+          await loadReports();
+        });
+
+        exportCsvBtn.addEventListener("click", async function () {
+          const query = buildQuery();
+          const url = `/leaves/api/reports/export/?${query.toString()}`;
+          window.location.href = url;
+        });
+
+        (async function init() {
+          await fetchMetaAndInit();
+          await loadReports();
+        })();
+      })();
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+  </body>
+</html>
+

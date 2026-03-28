@@ -1,0 +1,675 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Reports - LeaveMS</title>
+    <link rel="stylesheet" href="{% static 'css/employee_saas.css' %}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  </head>
+  <body class="ems-dense-page">
+    <div class="ems-shell">
+      <aside class="ems-sidebar" aria-label="Admin navigation">
+        <div class="ems-brand">
+          <div class="ems-brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ems-brand-title">LeaveMS</div>
+            <div class="ems-brand-subtitle">HR Admin Portal</div>
+          </div>
+        </div>
+
+        <ul class="ems-nav">
+          <li>
+            <a
+              href="{% url 'admin_dashboard' %}"
+              class="{% if active_page == 'dashboard' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+            <li>
+              <a
+                href="{% url 'admin_employees' %}"
+                class="{% if active_page == 'employees' %}active{% endif %}"
+              >
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="9" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="16" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3.8 18.5c.8-2.3 2.8-3.7 4.8-3.7s4 1.4 4.8 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M13 18.5c.6-1.8 2.1-2.9 3.6-2.9 1.4 0 2.8 1.1 3.5 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Employees</span>
+              </a>
+            </li>
+          <li>
+            <a
+              href="{% url 'admin_approvals' %}"
+              class="{% if active_page == 'approvals' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Approvals</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'admin_calendar' %}"
+              class="{% if active_page == 'calendar' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Leave Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'admin_reports' %}"
+              class="{% if active_page == 'reports' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 19.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="m7 14 3-3 2.5 2.5L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+
+      </aside>
+
+      <main class="ems-main">
+        <div class="ems-topbar">
+          <div>
+            <div class="ems-top-title ems-top-title-sm">Reports</div>
+            <div class="ems-top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Admin' }}" data-role-id="{{ role_id|default:'N/A' }}">
+              {{ greeting_line|default:"Welcome!" }}
+            </div>
+          </div>
+          <div class="ems-top-icons" aria-hidden="true">
+            <div class="ems-icon-btn" title="Notifications" data-notification-bell>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2Z" fill="#1E3A8A"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" fill="#1E3A8A" opacity="0.15"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" stroke="#1E3A8A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="ems-profile-menu" aria-label="Admin profile menu">
+              <button type="button" class="ems-profile-trigger" id="adminProfileTrigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="ems-profile-meta">
+                  <span class="ems-profile-name">{{ username }}</span>
+                  <span class="ems-profile-role">Admin</span>
+                </span>
+              </button>
+              <div id="adminProfileMenu" class="ems-profile-dropdown hidden" role="menu">
+                <a href="{% url 'admin_profile' %}" class="ems-profile-item" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Profile</span></a>
+                <div class="ems-divider-subtle"></div>
+                <a href="{% url 'logout' %}" class="ems-profile-item ems-profile-item-logout" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4.5h3.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5 5.5 12 10 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Logout</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ems-content">
+          {% include 'leaves/reports_components/metrics_cards.html' %}
+          {% include 'leaves/reports_components/filters_section.html' %}
+          {% include 'leaves/reports_components/charts_section.html' %}
+          {% include 'leaves/reports_components/insights_section.html' %}
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const profileTrigger = document.getElementById("adminProfileTrigger");
+        const profileMenu = document.getElementById("adminProfileMenu");
+        if (profileTrigger && profileMenu) {
+          profileTrigger.addEventListener("click", function (e) {
+            e.preventDefault();
+            const isHidden = profileMenu.classList.contains("hidden");
+            profileMenu.classList.toggle("hidden", !isHidden);
+            profileTrigger.setAttribute("aria-expanded", isHidden ? "true" : "false");
+          });
+          document.addEventListener("click", function (e) {
+            if (profileMenu.classList.contains("hidden")) return;
+            if (profileMenu.contains(e.target) || profileTrigger.contains(e.target)) return;
+            profileMenu.classList.add("hidden");
+            profileTrigger.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        const filterEmployee = document.getElementById("reportFilterEmployee");
+        const filterStartDate = document.getElementById("reportFilterStartDate");
+        const filterEndDate = document.getElementById("reportFilterEndDate");
+        const filterLeaveType = document.getElementById("reportFilterLeaveType");
+        const filterStatus = document.getElementById("reportFilterStatus");
+        const applyFiltersBtn = document.getElementById("reportApplyFiltersBtn");
+        const resetFiltersBtn = document.getElementById("reportResetFiltersBtn");
+
+        const metricTotalLeaves = document.getElementById("metricTotalLeaves");
+        const metricTotalLeaveDays = document.getElementById("metricTotalLeaveDays");
+        const metricTotalUsers = document.getElementById("metricTotalUsers");
+        const metricAvgPerEmployee = document.getElementById("metricAvgPerEmployee");
+        const metricTrendDelta = document.getElementById("metricTrendDelta");
+        const metricAvgDuration = document.getElementById("metricAvgDuration");
+        const metricActiveSplit = document.getElementById("metricActiveSplit");
+        const metricUtilization = document.getElementById("metricUtilization");
+
+        const insightAvgDuration = document.getElementById("insightAvgDuration");
+        const insightMostUsedType = document.getElementById("insightMostUsedType");
+        const insightPeakMonth = document.getElementById("insightPeakMonth");
+        const insightTopApplicant = document.getElementById("insightTopApplicant");
+        const insightApprovalRate = document.getElementById("insightApprovalRate");
+        const insightRejectionRate = document.getElementById("insightRejectionRate");
+        const insightUtilization = document.getElementById("insightUtilization");
+
+        const topEmployeesTableBody = document.getElementById("topEmployeesTableBody");
+
+        const errorElements = {
+          metrics: document.getElementById("metricsError"),
+          insights: document.getElementById("insightsError"),
+          charts: {
+            leaveTypePie: document.getElementById("leaveTypePieError"),
+            statusDoughnut: document.getElementById("statusDoughnutError"),
+            monthlyBar: document.getElementById("monthlyBarError"),
+            topEmployeesBar: document.getElementById("topEmployeesBarError"),
+          },
+          topEmployees: document.getElementById("topEmployeesError"),
+        };
+
+        function showError(errorEl, message) {
+          if (!errorEl) return;
+          errorEl.textContent = message || "Failed to load data.";
+          errorEl.classList.remove("hidden");
+        }
+
+        function hideError(errorEl) {
+          if (!errorEl) return;
+          errorEl.textContent = "";
+          errorEl.classList.add("hidden");
+        }
+
+        const chartRefs = {
+          leaveTypePie: null,
+          statusDoughnut: null,
+          monthlyBar: null,
+          topEmployeesBar: null,
+        };
+
+        const palette = {
+          blue: "#1E3A8A",
+          blueSoft: "#93C5FD",
+          cyan: "#0EA5E9",
+          green: "#16A34A",
+          amber: "#F59E0B",
+          red: "#DC2626",
+          slate: "#64748B",
+        };
+
+        function buildQueryParams() {
+          const params = new URLSearchParams();
+          if (filterEmployee && filterEmployee.value) params.set("employee", filterEmployee.value);
+          if (filterStartDate && filterStartDate.value) params.set("start_date", filterStartDate.value);
+          if (filterEndDate && filterEndDate.value) params.set("end_date", filterEndDate.value);
+          if (filterLeaveType && filterLeaveType.value) params.set("leave_type", filterLeaveType.value);
+          if (filterStatus && filterStatus.value) params.set("status", filterStatus.value);
+          return params;
+        }
+
+        function formatNumber(value) {
+          const n = Number(value || 0);
+          return Number.isFinite(n) ? n.toLocaleString() : "0";
+        }
+
+        function renderSummary(summaryPayload) {
+          if (!summaryPayload) {
+            showError(errorElements.metrics, "Unable to load metrics.");
+            return;
+          }
+
+          hideError(errorElements.metrics);
+          const metrics = summaryPayload.metrics || {};
+          const insights = summaryPayload.insights || {};
+          const trendDelta = summaryPayload.trend_delta || {};
+          const utilization = summaryPayload.utilization || {};
+
+          metricTotalLeaves.textContent = formatNumber(metrics.total_leaves);
+          metricTotalLeaveDays.textContent = formatNumber(metrics.total_leave_days);
+          metricTotalUsers.textContent = formatNumber(metrics.total_users);
+          metricAvgPerEmployee.textContent = formatNumber(metrics.avg_leave_per_employee);
+
+          metricTrendDelta.textContent = `Trend: ${Number(trendDelta.delta_percent || 0).toFixed(1)}%`;
+          metricAvgDuration.textContent = `Avg Duration: ${Number(insights.average_leave_duration || 0).toFixed(2)} days`;
+          metricActiveSplit.textContent = `Active: ${formatNumber(metrics.active_users)} | Inactive: ${formatNumber(metrics.inactive_users)}`;
+          metricUtilization.textContent = `Utilization: ${Number(utilization.utilization_percent || 0).toFixed(1)}%`;
+
+          hideError(errorElements.insights);
+          insightAvgDuration.textContent = `${Number(insights.average_leave_duration || 0).toFixed(2)} days`;
+          insightMostUsedType.textContent = insights.most_used_leave_type || "N/A";
+          insightPeakMonth.textContent = insights.peak_leave_month || "N/A";
+          insightTopApplicant.textContent = insights.most_frequent_applicant || "N/A";
+          insightApprovalRate.textContent = `${Number(insights.approval_rate || 0).toFixed(1)}%`;
+          insightRejectionRate.textContent = `${Number(insights.rejection_rate || 0).toFixed(1)}%`;
+          insightUtilization.textContent = `${Number(insights.leave_utilization_percent || 0).toFixed(1)}%`;
+        }
+
+        function asLabelsAndValues(mapObj) {
+          const labels = Object.keys(mapObj || {});
+          const values = labels.map((label) => {
+            const item = mapObj[label];
+            return typeof item === "object" && item !== null ? Number(item.count || 0) : Number(item || 0);
+          });
+          return { labels, values };
+        }
+
+        function createOrUpdateChart(refKey, canvasId, configFactory) {
+          if (typeof Chart === "undefined") {
+            return;
+          }
+          const canvas = document.getElementById(canvasId);
+          if (!canvas) {
+            return;
+          }
+
+          const cfg = configFactory();
+          if (!chartRefs[refKey]) {
+            chartRefs[refKey] = new Chart(canvas.getContext("2d"), cfg);
+            return;
+          }
+
+          chartRefs[refKey].data = cfg.data;
+          chartRefs[refKey].options = cfg.options;
+          chartRefs[refKey].update();
+        }
+
+        function renderCharts(chartsPayload, topEmployeesPayload) {
+          if (!chartsPayload) {
+            Object.keys(errorElements.charts).forEach(function (key) {
+              showError(errorElements.charts[key], "Failed to load chart data.");
+            });
+            return;
+          }
+
+          Object.keys(errorElements.charts).forEach(function (key) {
+            hideError(errorElements.charts[key]);
+          });
+
+          const leaveDistribution = asLabelsAndValues(chartsPayload.leave_distribution || {});
+          const statusDistribution = asLabelsAndValues(chartsPayload.status_distribution || {});
+          const monthlyTrend = asLabelsAndValues(chartsPayload.monthly_trend || {});
+          const topEmployeesRows = (topEmployeesPayload && topEmployeesPayload.top_employees) || [];
+          const topEmployeesLabels = topEmployeesRows.map((x) => x.name || "Unknown");
+          const topEmployeesValues = topEmployeesRows.map((x) => Number(x.leave_count || 0));
+
+          // Generate insight text for Leave Type Distribution
+          const topLeaveType = leaveDistribution.labels.length > 0
+            ? leaveDistribution.labels.reduce((max, label, idx) => 
+                leaveDistribution.values[idx] > leaveDistribution.values[leaveDistribution.labels.indexOf(max)] ? label : max
+              )
+            : "N/A";
+          const insightLeaveTypeEl = document.getElementById("insightLeaveType");
+          if (insightLeaveTypeEl) {
+            insightLeaveTypeEl.textContent = topLeaveType !== "N/A" ? `${topLeaveType} is the most used leave type` : "No data available";
+          }
+
+          // Generate insight text for Status Distribution
+          const statusData = chartsPayload.status_distribution || {};
+          const approvedCount = statusData["Approved"] ? statusData["Approved"].count : 0;
+          const totalRequests = Object.keys(statusData).reduce((sum, key) => sum + (statusData[key].count || 0), 0);
+          const approvalPercentage = totalRequests > 0 ? Math.round((approvedCount * 100) / totalRequests) : 0;
+          const insightStatusEl = document.getElementById("insightStatus");
+          if (insightStatusEl) {
+            insightStatusEl.textContent = `${approvalPercentage}% of requests are approved`;
+          }
+
+          // Generate insight text for Monthly Trend
+          const monthlyData = chartsPayload.monthly_trend || {};
+          const peakMonth = monthlyTrend.labels.length > 0
+            ? monthlyTrend.labels.reduce((max, label, idx) => 
+                monthlyTrend.values[idx] > monthlyTrend.values[monthlyTrend.labels.indexOf(max)] ? label : max
+              )
+            : "N/A";
+          const insightMonthlyEl = document.getElementById("insightMonthly");
+          if (insightMonthlyEl) {
+            insightMonthlyEl.textContent = peakMonth !== "N/A" ? `Peak activity in ${peakMonth}` : "No monthly data";
+          }
+
+          // Generate insight text for Top Employees
+          const topApplicant = topEmployeesRows[0] ? topEmployeesRows[0].name : "N/A";
+          const topCount = topEmployeesRows[0] ? topEmployeesRows[0].leave_count : 0;
+          const insightTopEmployeesEl = document.getElementById("insightTopEmployees");
+          if (insightTopEmployeesEl) {
+            insightTopEmployeesEl.textContent = topApplicant !== "N/A" ? `${topApplicant} leads with ${topCount} leaves` : "No employee data";
+          }
+
+          // Leave Type Distribution - Pie Chart
+          createOrUpdateChart("leaveTypePie", "leaveTypePieChart", function () {
+            return {
+              type: "pie",
+              data: {
+                labels: leaveDistribution.labels,
+                datasets: [{
+                  data: leaveDistribution.values,
+                  backgroundColor: [palette.blue, palette.cyan, palette.green],
+                  borderColor: "rgba(255, 255, 255, 1)",
+                  borderWidth: 2,
+                }],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: "bottom",
+                    labels: {
+                      font: { size: 11, weight: "600" },
+                      padding: 12,
+                      color: "rgba(11, 46, 87, 0.75)",
+                    },
+                  },
+                  tooltip: {
+                    backgroundColor: "rgba(11, 46, 87, 0.9)",
+                    padding: 10,
+                    titleFont: { size: 12, weight: "bold" },
+                    bodyFont: { size: 11 },
+                    borderColor: palette.blue,
+                    borderWidth: 1,
+                  },
+                },
+                animation: { duration: 700 },
+              },
+            };
+          });
+
+          // Status Distribution - Doughnut Chart
+          createOrUpdateChart("statusDoughnut", "statusDoughnutChart", function () {
+            return {
+              type: "doughnut",
+              data: {
+                labels: statusDistribution.labels,
+                datasets: [{
+                  data: statusDistribution.values,
+                  backgroundColor: [palette.green, palette.amber, palette.red],
+                  borderColor: "rgba(255, 255, 255, 1)",
+                  borderWidth: 2,
+                }],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: "bottom",
+                    labels: {
+                      font: { size: 11, weight: "600" },
+                      padding: 12,
+                      color: "rgba(11, 46, 87, 0.75)",
+                    },
+                  },
+                  tooltip: {
+                    backgroundColor: "rgba(11, 46, 87, 0.9)",
+                    padding: 10,
+                    titleFont: { size: 12, weight: "bold" },
+                    bodyFont: { size: 11 },
+                    borderColor: palette.green,
+                    borderWidth: 1,
+                  },
+                },
+                animation: { duration: 700 },
+              },
+            };
+          });
+
+          // Monthly Trend - Bar Chart
+          createOrUpdateChart("monthlyBar", "monthlyBarChart", function () {
+            return {
+              type: "bar",
+              data: {
+                labels: monthlyTrend.labels,
+                datasets: [{
+                  label: "Leaves",
+                  data: monthlyTrend.values,
+                  backgroundColor: palette.blue,
+                  borderRadius: 6,
+                  borderSkipped: false,
+                }],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: "x",
+                plugins: {
+                  legend: {
+                    display: false,
+                  },
+                  tooltip: {
+                    backgroundColor: "rgba(11, 46, 87, 0.9)",
+                    padding: 8,
+                    titleFont: { size: 11, weight: "bold" },
+                    bodyFont: { size: 10 },
+                    borderColor: palette.blue,
+                    borderWidth: 1,
+                  },
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    grid: {
+                      color: "rgba(11, 46, 87, 0.05)",
+                      drawBorder: false,
+                    },
+                    ticks: {
+                      font: { size: 10 },
+                      color: "rgba(11, 46, 87, 0.6)",
+                    },
+                  },
+                  x: {
+                    grid: {
+                      display: false,
+                    },
+                    ticks: {
+                      font: { size: 10 },
+                      color: "rgba(11, 46, 87, 0.6)",
+                    },
+                  },
+                },
+                animation: { duration: 750 },
+              },
+            };
+          });
+
+          // Top Employees - Horizontal Bar Chart
+          createOrUpdateChart("topEmployeesBar", "topEmployeesBarChart", function () {
+            return {
+              type: "bar",
+              data: {
+                labels: topEmployeesLabels,
+                datasets: [{
+                  label: "Leave Count",
+                  data: topEmployeesValues,
+                  backgroundColor: palette.cyan,
+                  borderRadius: 6,
+                  borderSkipped: false,
+                }],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: "y",
+                plugins: {
+                  legend: {
+                    display: false,
+                  },
+                  tooltip: {
+                    backgroundColor: "rgba(11, 46, 87, 0.9)",
+                    padding: 8,
+                    titleFont: { size: 11, weight: "bold" },
+                    bodyFont: { size: 10 },
+                    borderColor: palette.cyan,
+                    borderWidth: 1,
+                  },
+                },
+                scales: {
+                  x: {
+                    beginAtZero: true,
+                    grid: {
+                      color: "rgba(11, 46, 87, 0.05)",
+                      drawBorder: false,
+                    },
+                    ticks: {
+                      font: { size: 10 },
+                      color: "rgba(11, 46, 87, 0.6)",
+                    },
+                  },
+                  y: {
+                    grid: {
+                      display: false,
+                    },
+                    ticks: {
+                      font: { size: 10 },
+                      color: "rgba(11, 46, 87, 0.6)",
+                    },
+                  },
+                },
+                animation: { duration: 800 },
+              },
+            };
+          });
+        }
+
+        function renderTopEmployeesTable(topEmployeesPayload) {
+          if (!topEmployeesPayload) {
+            showError(errorElements.topEmployees, "Failed to load top employees data.");
+            topEmployeesTableBody.innerHTML = "";
+            return;
+          }
+
+          hideError(errorElements.topEmployees);
+          const rows = topEmployeesPayload.top_employees || [];
+          if (!rows.length) {
+            topEmployeesTableBody.innerHTML = '<tr><td colspan="4" class="muted">No employee records found for selected filters.</td></tr>';
+            return;
+          }
+
+          topEmployeesTableBody.innerHTML = rows
+            .map(function (row) {
+              return `
+                <tr>
+                  <td>${row.name || "N/A"}</td>
+                  <td>${row.employee_id || "N/A"}</td>
+                  <td>${formatNumber(row.leave_count)}</td>
+                  <td>${formatNumber(row.leave_days)}</td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        async function refreshDashboard() {
+          const query = buildQueryParams();
+          const queryString = query.toString();
+          const suffix = queryString ? `?${queryString}` : "";
+
+          let summaryData = null;
+          let chartsData = null;
+          let topEmployeesData = null;
+
+          const summaryFetch = fetch(`/reports/summary/${suffix}`, { credentials: "include" })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Summary API error"))))
+            .then((data) => {
+              summaryData = data;
+            })
+            .catch((err) => {
+              showError(errorElements.metrics, "Failed to load metrics.");
+              showError(errorElements.insights, "Failed to load insights.");
+            });
+
+          const chartsFetch = fetch(`/reports/charts/${suffix}`, { credentials: "include" })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Charts API error"))))
+            .then((data) => {
+              chartsData = data;
+            })
+            .catch((err) => {
+              Object.keys(errorElements.charts).forEach(function (key) {
+                showError(errorElements.charts[key], "Failed to load chart data.");
+              });
+            });
+
+          const topEmployeesFetch = fetch(`/reports/top-employees/${suffix}`, { credentials: "include" })
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Top Employees API error"))))
+            .then((data) => {
+              topEmployeesData = data;
+            })
+            .catch((err) => {
+              showError(errorElements.topEmployees, "Failed to load top employees data.");
+            });
+
+          await Promise.all([summaryFetch, chartsFetch, topEmployeesFetch]);
+
+          if (summaryData) renderSummary(summaryData);
+          if (chartsData && topEmployeesData) renderCharts(chartsData, topEmployeesData);
+          if (topEmployeesData) renderTopEmployeesTable(topEmployeesData);
+        }
+
+        applyFiltersBtn.addEventListener("click", async function () {
+          await refreshDashboard();
+        });
+
+        resetFiltersBtn.addEventListener("click", async function () {
+          if (filterEmployee) filterEmployee.value = "";
+          if (filterStartDate) filterStartDate.value = "";
+          if (filterEndDate) filterEndDate.value = "";
+          if (filterLeaveType) filterLeaveType.value = "";
+          if (filterStatus) filterStatus.value = "";
+          await refreshDashboard();
+        });
+
+        [filterEmployee, filterStartDate, filterEndDate, filterLeaveType, filterStatus].forEach(function (el) {
+          if (!el) return;
+          el.addEventListener("change", function () {
+            refreshDashboard();
+          });
+        });
+
+        (async function initDashboard() {
+          await refreshDashboard();
+        })();
+      })();
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+  </body>
+</html>
+

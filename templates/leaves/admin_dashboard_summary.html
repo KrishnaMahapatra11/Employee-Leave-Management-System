@@ -1,0 +1,558 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Dashboard - LeaveMS</title>
+    <link rel="stylesheet" href="{% static 'css/employee_saas.css' %}" />
+  </head>
+  <body>
+    <div class="ems-shell">
+      <aside class="ems-sidebar" aria-label="Admin navigation">
+        <div class="ems-brand">
+          <div class="ems-brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ems-brand-title">LeaveMS</div>
+            <div class="ems-brand-subtitle">HR Admin Portal</div>
+          </div>
+        </div>
+
+        <ul class="ems-nav">
+          <li>
+            <a
+              href="{% url 'admin_dashboard' %}"
+              class="{% if active_page == 'dashboard' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'admin_employees' %}"
+              class="{% if active_page == 'employees' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="8" cy="9" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="16" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M3.8 18.5c.8-2.3 2.8-3.7 4.8-3.7s4 1.4 4.8 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M13 18.5c.6-1.8 2.1-2.9 3.6-2.9 1.4 0 2.8 1.1 3.5 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Employees</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'admin_approvals' %}"
+              class="{% if active_page == 'approvals' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Approvals</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'admin_calendar' %}"
+              class="{% if active_page == 'calendar' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Leave Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="{% url 'admin_reports' %}"
+              class="{% if active_page == 'reports' %}active{% endif %}"
+            >
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 19.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="m7 14 3-3 2.5 2.5L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="ems-main">
+        <div class="ems-topbar">
+          <div>
+            <div class="ems-top-title" style="font-size:24px; font-weight:900;">Admin Dashboard</div>
+            <div class="ems-top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Admin' }}" data-role-id="{{ role_id|default:'N/A' }}">
+              {{ greeting_line|default:"Welcome!" }}
+            </div>
+          </div>
+          <div class="ems-top-icons" aria-hidden="true">
+            <div class="ems-icon-btn" title="Notifications" data-notification-bell>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2Z" fill="#1E3A8A"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" fill="#1E3A8A" opacity="0.15"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" stroke="#1E3A8A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="ems-profile-menu" aria-label="Admin profile menu">
+              <button type="button" class="ems-profile-trigger" id="adminProfileTrigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="ems-profile-meta">
+                  <span class="ems-profile-name">{{ username }}</span>
+                  <span class="ems-profile-role">Admin</span>
+                </span>
+              </button>
+              <div id="adminProfileMenu" class="ems-profile-dropdown hidden" role="menu">
+                <a href="{% url 'admin_profile' %}" class="ems-profile-item" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Profile</span></a>
+                <div style="height:1px; background:rgba(11,46,87,0.08); margin:6px 0;"></div>
+                <a href="{% url 'logout' %}" class="ems-profile-item" style="color:#c2410c; font-weight:700;" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4.5h3.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5 5.5 12 10 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Logout</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ems-content">
+          <div style="display:flex; gap:18px; flex-wrap:wrap;">
+            <section class="ems-card" style="flex:1 1 220px;">
+              <h3 style="margin-bottom:10px;">Total Employees</h3>
+              <div style="font-size:30px; font-weight:900; color:rgba(11,46,87,0.95);">{{ top_metrics.total_employees }}</div>
+              <div style="font-size:12px; color:rgba(11,46,87,0.6); margin-top:6px;">Active: {{ top_metrics.active_employees }}</div>
+            </section>
+            <section class="ems-card" style="flex:1 1 220px;">
+              <h3 style="margin-bottom:10px;">Leave Requests</h3>
+              <div style="font-size:30px; font-weight:900; color:rgba(11,46,87,0.95);">{{ top_metrics.total_leave_requests }}</div>
+              <div style="font-size:12px; color:rgba(11,46,87,0.6); margin-top:6px;">Pending: {{ top_metrics.pending_requests }}</div>
+            </section>
+            <section class="ems-card" style="flex:1 1 220px;">
+              <h3 style="margin-bottom:10px;">Approved Leaves</h3>
+              <div style="font-size:30px; font-weight:900; color:rgba(11,46,87,0.95);">{{ top_metrics.approved_leaves }}</div>
+              <div style="font-size:12px; color:rgba(11,46,87,0.6); margin-top:6px;">Rejected: {{ top_metrics.rejected_leaves }}</div>
+            </section>
+            <section class="ems-card" style="flex:1 1 220px;">
+              <h3 style="margin-bottom:10px;">Utilization</h3>
+              <div style="font-size:30px; font-weight:900; color:rgba(11,46,87,0.95);">{{ top_metrics.leave_utilization_percent }}%</div>
+              <div style="font-size:12px; color:rgba(11,46,87,0.6); margin-top:6px;">Leave capacity used</div>
+            </section>
+          </div>
+
+          <section class="ems-card" style="margin-top:14px;" aria-label="Quick actions">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+              <h3 style="margin:0;">Quick Actions</h3>
+              <span style="font-size:12px; font-weight:800; color:rgba(11,46,87,0.62);">Fast admin navigation</span>
+            </div>
+            <div class="ems-quick-actions" style="margin-top:12px;">
+              <a class="ems-quick-action" href="{% url 'admin_employees' %}">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="9" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="16" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M3.8 18.5c.8-2.3 2.8-3.7 4.8-3.7s4 1.4 4.8 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M13 18.5c.6-1.8 2.1-2.9 3.6-2.9 1.4 0 2.8 1.1 3.5 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>Manage Employees</span>
+              </a>
+              <a class="ems-quick-action" href="{% url 'admin_employees' %}?add=1#addEmployeeCard">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                  </svg>
+                </span>
+                <span>Add New Employee</span>
+              </a>
+              <a class="ems-quick-action" href="#" id="openAdminPolicyModal">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 19.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="m7 14 3-3 2.5 2.5L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>View Policies</span>
+              </a>
+              <a class="ems-quick-action" href="{% url 'admin_approvals' %}">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span>View Requests</span>
+              </a>
+            </div>
+          </section>
+
+          <div class="ems-dashboard-pair-row" style="display:flex; gap:18px; flex-wrap:wrap; margin-top:18px;">
+            <section class="ems-card ems-dashboard-pair-card ems-holiday-panel" style="flex:1 1 350px;">
+              <div class="ems-holiday-head" style="margin-bottom:14px;">
+                <span style="font-size:18px;">📅</span>
+                <h3 style="margin:0; font-size:15px; font-weight:800;">Upcoming Holidays</h3>
+                <span style="margin-left:auto; font-size:11px; color:rgba(11,46,87,0.5); font-weight:700;">{{ holiday_year }}</span>
+              </div>
+              {% if next_holiday_monthly %}
+                <div class="ems-holiday-next" style="margin-bottom:10px;">
+                  <div style="font-size:11px; font-weight:800; color:rgba(11,46,87,0.62); text-transform:uppercase; letter-spacing:0.04em;">Next Holiday</div>
+                  <div style="margin-top:4px; font-size:15px; font-weight:900; color:rgba(11,46,87,0.94);">{{ next_holiday_monthly.name }}</div>
+                  <div style="margin-top:3px; font-size:12px; color:rgba(11,46,87,0.64);">{{ next_holiday_monthly.formatted_date }} • {{ next_holiday_monthly.days_remaining }} day(s) left</div>
+                </div>
+              {% endif %}
+              {% if upcoming_holidays %}
+                <div class="ems-holiday-months-grid">
+                  <div class="ems-holiday-month-block">
+                    <div class="ems-holiday-month-title">
+                      {{ holiday_window.current_month.name }} {{ holiday_window.current_month.year }}
+                    </div>
+                    {% if holiday_window.current_month.holidays %}
+                      <div class="ems-holiday-grid">
+                        {% for holiday in holiday_window.current_month.holidays %}
+                          <article class="ems-holiday-tile {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                            <div class="ems-holiday-tile-top">
+                              <div class="ems-holiday-name">{{ holiday.name }}</div>
+                              <span class="ems-holiday-pill {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                                {% if holiday.days_until == 0 %}TODAY{% elif holiday.days_until == 1 %}TMRW{% else %}{{ holiday.days_until }}d{% endif %}
+                              </span>
+                            </div>
+                            <div class="ems-holiday-meta">{{ holiday.day_name }}, {{ holiday.formatted_date }}</div>
+                          </article>
+                        {% endfor %}
+                      </div>
+                    {% else %}
+                      <div class="ems-holiday-empty">No more holidays this month.</div>
+                    {% endif %}
+                  </div>
+
+                  <div class="ems-holiday-month-block">
+                    <div class="ems-holiday-month-title">
+                      {{ holiday_window.next_month.name }} {{ holiday_window.next_month.year }}
+                    </div>
+                    {% if holiday_window.next_month.holidays %}
+                      <div class="ems-holiday-grid">
+                        {% for holiday in holiday_window.next_month.holidays %}
+                          <article class="ems-holiday-tile {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                            <div class="ems-holiday-tile-top">
+                              <div class="ems-holiday-name">{{ holiday.name }}</div>
+                              <span class="ems-holiday-pill {% if holiday.type == 'national' %}national{% else %}optional{% endif %}">
+                                {% if holiday.days_until == 0 %}TODAY{% elif holiday.days_until == 1 %}TMRW{% else %}{{ holiday.days_until }}d{% endif %}
+                              </span>
+                            </div>
+                            <div class="ems-holiday-meta">{{ holiday.day_name }}, {{ holiday.formatted_date }}</div>
+                          </article>
+                        {% endfor %}
+                      </div>
+                    {% else %}
+                      <div class="ems-holiday-empty">No holidays next month.</div>
+                    {% endif %}
+                  </div>
+                </div>
+              {% else %}
+                <div style="color:rgba(11,46,87,0.55); font-size:13px; padding:16px; text-align:center; background:rgba(11,46,87,0.02); border-radius:8px;">No upcoming holidays</div>
+              {% endif %}
+            </section>
+
+            <section class="ems-card ems-dashboard-pair-card ems-heatmap-panel" style="flex:1 1 420px;" aria-label="Leave heatmap">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                <h3 style="margin:0; font-size:15px; font-weight:800;">Leave Heatmap</h3>
+                <span style="font-size:11px; color:rgba(11,46,87,0.56); font-weight:800;">Peak: {{ system_health.peak_leave_days }}</span>
+              </div>
+
+              <form method="get" class="ems-heatmap-controls" style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+                <select name="month" class="ems-select" style="min-width:130px; max-width:180px;">
+                  {% for m in heatmap_month_options %}
+                    <option value="{{ m.value }}" {% if m.value == selected_heatmap_month %}selected{% endif %}>{{ m.label }}</option>
+                  {% endfor %}
+                </select>
+                <select name="year" class="ems-select" style="min-width:110px; max-width:140px;">
+                  {% for y in heatmap_year_options %}
+                    <option value="{{ y }}" {% if y == selected_heatmap_year %}selected{% endif %}>{{ y }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:86px;">Apply</button>
+              </form>
+
+              <div id="adminHeatmapGrid" style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px;"></div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; font-size:12px; color:rgba(11,46,87,0.62); font-weight:700;">
+                <span style="width:12px; height:12px; border-radius:3px; background:#e5e7eb; border:1px solid rgba(107,114,128,0.2);"></span><span>No leave</span>
+                <span style="width:12px; height:12px; border-radius:3px; background:#bfdbfe; border:1px solid rgba(37,99,235,0.25);"></span><span>Low (1-2)</span>
+                <span style="width:12px; height:12px; border-radius:3px; background:#60a5fa; border:1px solid rgba(37,99,235,0.3);"></span><span>Moderate (3-5)</span>
+                <span style="width:12px; height:12px; border-radius:3px; background:#1d4ed8; border:1px solid rgba(30,58,138,0.42);"></span><span>High Risk (6+)</span>
+              </div>
+              <div id="adminHeatmapMeta" style="margin-top:10px; font-size:12px; color:rgba(11,46,87,0.62); font-weight:700;">Loading heatmap...</div>
+            </section>
+
+          </div>
+
+          <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:18px;">
+            <section class="ems-card" style="flex:1 1 350px;">
+              <h3 style="margin-bottom:12px;">System Health</h3>
+              <div style="display:grid; gap:10px;">
+                <div style="display:flex; justify-content:space-between;"><span>Employees on Leave</span><strong>{{ system_health.employees_on_leave_percent }}%</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>Capacity Used</span><strong>{{ system_health.leave_capacity_used_percent }}%</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>Peak Leave Day Load</span><strong>{{ system_health.peak_leave_days }}</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>Avg Approval Time</span><strong>{{ workflow.avg_approval_hours }} hrs</strong></div>
+              </div>
+            </section>
+            <section class="ems-card" style="flex:1 1 350px;">
+              <h3 style="margin-bottom:12px;">Upcoming Alerts</h3>
+              {% if alerts.upcoming_leaves %}
+                {% for item in alerts.upcoming_leaves|slice:":5" %}
+                  <div style="padding:8px 0; border-bottom:1px solid rgba(11,46,87,0.08); font-size:14px;">
+                    <strong>{{ item.employee }}</strong> - {{ item.leave_type }} ({{ item.from }} to {{ item.to }})
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div style="color:rgba(11,46,87,0.65);">No upcoming approved leaves in the next 7 days.</div>
+              {% endif %}
+            </section>
+          </div>
+
+          <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:18px;">
+            <section class="ems-card" style="flex:1 1 420px;">
+              <h3 style="margin-bottom:12px;">Urgent Pending Requests</h3>
+              {% if urgent_pending_requests %}
+                {% for req in urgent_pending_requests %}
+                  <div style="padding:8px 0; border-bottom:1px solid rgba(11,46,87,0.08); font-size:14px;">
+                    <strong>{{ req.employee }}</strong> - {{ req.leave_type }} (Applied: {{ req.applied_on }})
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div style="color:rgba(11,46,87,0.65);">No urgent pending requests.</div>
+              {% endif %}
+            </section>
+            <section class="ems-card" style="flex:1 1 420px;">
+              <h3 style="margin-bottom:12px;">Recent Approvals and Rejections</h3>
+              {% if recent_reviews %}
+                {% for row in recent_reviews %}
+                  <div style="display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid rgba(11,46,87,0.08); font-size:14px;">
+                    <span><strong>{{ row.employee }}</strong> - {{ row.leave_type }}</span>
+                    <span style="font-weight:800; {% if row.status == 'Approved' %}color:#0a6b4d;{% else %}color:#9f2f3a;{% endif %}">{{ row.status }}</span>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div style="color:rgba(11,46,87,0.65);">No recent review activity.</div>
+              {% endif %}
+            </section>
+          </div>
+
+          <div style="display:flex; gap:18px; flex-wrap:wrap; margin-top:18px;">
+            <section class="ems-card" style="flex:1 1 420px;">
+              <h3 style="margin-bottom:12px;">Top Employees by Requests</h3>
+              {% if employee_analytics.top_requesters %}
+                {% for row in employee_analytics.top_requesters %}
+                  <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(11,46,87,0.08);">
+                    <span>{{ row.name }}</span>
+                    <strong>{{ row.count }}</strong>
+                  </div>
+                {% endfor %}
+              {% else %}
+                <div style="color:rgba(11,46,87,0.65);">No employee analytics data available.</div>
+              {% endif %}
+            </section>
+
+          </div>
+        </div>
+
+        <div id="csrfForm" style="display:none">{% csrf_token %}</div>
+
+        <div id="adminPolicyModal" class="ems-modal-overlay ems-policy-modal hidden" aria-hidden="true">
+          <div class="ems-modal" role="dialog" aria-modal="true" aria-labelledby="adminPolicyModalTitle" style="width:min(920px, 96vw); max-height:84vh; overflow:auto;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div id="adminPolicyModalTitle" class="ems-modal-title">Leave Policy</div>
+                <div class="ems-modal-details" style="margin-top:4px;">Category and sub-category view for admin reference.</div>
+              </div>
+              <button type="button" id="closeAdminPolicyModal" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:96px;">Close</button>
+            </div>
+
+            <div class="ems-policy-grid" style="margin-top:14px;">
+              {% for policy in leave_policy_rows %}
+                <article class="ems-policy-row">
+                  <div class="ems-policy-top">
+                    <span class="ems-policy-code">{{ policy.code }}</span>
+                    <span class="ems-policy-name">{{ policy.name }}</span>
+                  </div>
+                  <div class="ems-policy-meta" style="margin-top:4px;">
+                    Category: <strong>{{ policy.category }}</strong> | Sub-category: <strong>{{ policy.sub_category }}</strong>
+                  </div>
+                  <div class="ems-policy-meta">{{ policy.description }}</div>
+                  <div class="ems-policy-values">
+                    <span>Default: <strong>{{ policy.default_balance_days }}</strong> day(s)</span>
+                    <span>Accrual: <strong>{{ policy.accrual_per_month_days }}</strong> / month</span>
+                  </div>
+                </article>
+              {% empty %}
+                <div class="ems-holiday-empty">Policy data unavailable.</div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const profileTrigger = document.getElementById("adminProfileTrigger");
+        const profileMenu = document.getElementById("adminProfileMenu");
+        const openAdminPolicyModal = document.getElementById("openAdminPolicyModal");
+        const adminPolicyModal = document.getElementById("adminPolicyModal");
+        const closeAdminPolicyModal = document.getElementById("closeAdminPolicyModal");
+        const adminHeatmapGrid = document.getElementById("adminHeatmapGrid");
+        const adminHeatmapMeta = document.getElementById("adminHeatmapMeta");
+
+        function setAdminPolicyModal(open) {
+          if (!adminPolicyModal) return;
+          adminPolicyModal.classList.toggle("hidden", !open);
+          adminPolicyModal.setAttribute("aria-hidden", open ? "false" : "true");
+        }
+
+        if (profileTrigger && profileMenu) {
+          profileTrigger.addEventListener("click", function (e) {
+            e.preventDefault();
+            const isHidden = profileMenu.classList.contains("hidden");
+            profileMenu.classList.toggle("hidden", !isHidden);
+            profileTrigger.setAttribute("aria-expanded", isHidden ? "true" : "false");
+          });
+          document.addEventListener("click", function (e) {
+            if (profileMenu.classList.contains("hidden")) return;
+            if (profileMenu.contains(e.target) || profileTrigger.contains(e.target)) return;
+            profileMenu.classList.add("hidden");
+            profileTrigger.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        if (openAdminPolicyModal && adminPolicyModal) {
+          openAdminPolicyModal.addEventListener("click", function (e) {
+            e.preventDefault();
+            setAdminPolicyModal(true);
+          });
+        }
+
+        if (closeAdminPolicyModal) {
+          closeAdminPolicyModal.addEventListener("click", function () {
+            setAdminPolicyModal(false);
+          });
+        }
+
+        if (adminPolicyModal) {
+          adminPolicyModal.addEventListener("click", function (e) {
+            if (e.target === adminPolicyModal) setAdminPolicyModal(false);
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            setAdminPolicyModal(false);
+          }
+        });
+
+        function renderHeatmap() {
+          if (!adminHeatmapGrid || !adminHeatmapMeta) return;
+          let heatmapDays = [];
+          try {
+            heatmapDays = JSON.parse('{{ heatmap_days_json|default:"[]"|escapejs }}') || [];
+          } catch (e) {
+            adminHeatmapGrid.innerHTML = "";
+            adminHeatmapMeta.textContent = "Unable to parse heatmap data.";
+            return;
+          }
+
+          if (!heatmapDays.length) {
+            adminHeatmapGrid.innerHTML = "";
+            adminHeatmapMeta.textContent = "No leave activity in the selected heatmap range.";
+            return;
+          }
+
+          const maxCount = Math.max(...heatmapDays.map((row) => Number(row.count) || 0), 0);
+          adminHeatmapGrid.innerHTML = "";
+          const total = heatmapDays.reduce((acc, row) => acc + (Number(row.count) || 0), 0);
+          const activeDays = heatmapDays.filter((row) => (Number(row.count) || 0) > 0).length;
+          const avg = heatmapDays.length ? (total / heatmapDays.length) : 0;
+          const first = heatmapDays[0];
+          const last = heatmapDays[heatmapDays.length - 1];
+
+          heatmapDays.forEach((row) => {
+            const count = Number(row.count) || 0;
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.style.minHeight = "46px";
+            cell.style.borderRadius = "9px";
+            cell.style.border = row.is_peak ? "2px solid #0f172a" : "1px solid rgba(37,99,235,0.18)";
+            cell.style.background = {
+              none: "#f3f4f6",
+              low: "#bfdbfe",
+              medium: "#60a5fa",
+              high: "#1d4ed8",
+            }[String(row.level || "none")] || "#f3f4f6";
+            cell.style.cursor = "default";
+            cell.style.padding = "4px";
+            cell.style.transition = "transform 120ms ease, box-shadow 120ms ease";
+            const textColor = count >= 3 ? "#ffffff" : "#0f3265";
+            cell.style.color = textColor;
+            cell.style.display = "flex";
+            cell.style.flexDirection = "column";
+            cell.style.alignItems = "flex-start";
+            cell.style.justifyContent = "space-between";
+            cell.innerHTML = `<span style="font-size:11px; font-weight:900; opacity:0.95;">${row.day}</span><span style="font-size:12px; font-weight:900;">${count}</span>`;
+            if (count > 0) {
+              cell.addEventListener("mouseenter", function () {
+                cell.style.transform = "translateY(-1px)";
+                cell.style.boxShadow = "0 4px 10px rgba(37,99,235,0.24)";
+              });
+              cell.addEventListener("mouseleave", function () {
+                cell.style.transform = "translateY(0)";
+                cell.style.boxShadow = "none";
+              });
+            }
+            const names = (row.employees || []).slice(0, 6).join(", ");
+            const leaveTypes = (row.leave_types || []).join(", ");
+            const extra = (row.employees || []).length > 6 ? `, +${(row.employees || []).length - 6} more` : "";
+            const details = [
+              `${row.date}: ${count} leave(s)`,
+              names ? `Employees: ${names}${extra}` : "",
+              leaveTypes ? `Leave Types: ${leaveTypes}` : "",
+              row.is_peak ? "Peak day" : "",
+            ].filter(Boolean).join("\n");
+            cell.title = details;
+            adminHeatmapGrid.appendChild(cell);
+          });
+
+          adminHeatmapMeta.textContent = `Range: ${first.date} to ${last.date} | Active days: ${activeDays}/${heatmapDays.length} | Avg daily load: ${avg.toFixed(1)} | Max: ${maxCount}`;
+        }
+
+        renderHeatmap();
+
+      })();
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+  </body>
+</html>
+

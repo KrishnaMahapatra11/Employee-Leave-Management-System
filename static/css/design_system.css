@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --primary-gradient: linear-gradient(135deg, #2f69e1 0%, #4f46e5 55%, #06b6d4 100%);
+  --secondary-gradient: linear-gradient(145deg, #e8f0ff 0%, #f7faff 100%);
+  --font-family: Poppins, Inter, "Segoe UI", Arial, sans-serif;
+  --card-radius: 16px;
+  --shadow-soft: 0 14px 32px rgba(15, 42, 92, 0.12);
+  --transition-speed: all 0.3s ease;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --line-height-heading: 1.22;
+  --line-height-body: 1.5;
+
+  --text: #133762;
+  --text-muted: rgba(19, 55, 98, 0.66);
+  --surface: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.9);
+  --border-soft: rgba(92, 132, 210, 0.24);
+
+  --brand-gradient: var(--primary-gradient);
+  --radius: var(--card-radius);
+  --shadow: var(--shadow-soft);
+  --bg: #f4f8ff;
+  --card: var(--surface);
+  --muted: var(--text-muted);
+  --accent: #2f69e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text);
+  line-height: var(--line-height-body);
+  background:
+    radial-gradient(680px 420px at 8% 0%, rgba(79, 70, 229, 0.14) 0%, rgba(79, 70, 229, 0) 74%),
+    radial-gradient(620px 360px at 96% 96%, rgba(6, 182, 212, 0.13) 0%, rgba(6, 182, 212, 0) 76%),
+    var(--secondary-gradient);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-family);
+}
+
+button,
+.primary,
+.ems-primary-btn,
+.login-submit {
+  border-radius: 14px;
+  transition: var(--transition-speed);
+}
+
+input,
+select,
+textarea,
+.ems-input,
+.ems-select,
+.ems-textarea,
+.login-input {
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: #ffffff;
+  transition: var(--transition-speed);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.ems-input:focus,
+.ems-select:focus,
+.ems-textarea:focus,
+.login-input:focus {
+  border-color: rgba(79, 70, 229, 0.65);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+  outline: none;
+}
+
+.card,
+.ems-card {
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border-soft);
+  transition: var(--transition-speed);
+}
+
+.card:hover,
+.ems-card:hover {
+  transform: translateY(-3px);
+}

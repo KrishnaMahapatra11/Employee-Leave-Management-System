@@ -1,0 +1,103 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "normalize-users",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"normalize_company_users",
+				"--employee-count",
+				"20"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-users",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"shell",
+				"-c",
+				"from django.contrib.auth import get_user_model;U=get_user_model();print('admins',list(U.objects.filter(role='admin').order_by('id').values_list('first_name','last_name','email','employee_id')));print('employees',list(U.objects.filter(role='employee').order_by('id').values_list('first_name','last_name','email','employee_id')[:20]))"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-users-quoted",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"shell",
+				"-c",
+				"from django.contrib.auth import get_user_model; U=get_user_model(); print('admins=', list(U.objects.filter(role=\"admin\").order_by(\"id\").values_list(\"first_name\",\"last_name\",\"email\",\"employee_id\"))); print('employees=', list(U.objects.filter(role=\"employee\").order_by(\"id\").values_list(\"first_name\",\"last_name\",\"email\",\"employee_id\")[:20]))"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-users-final",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"shell",
+				"-c",
+				"from django.contrib.auth import get_user_model; U=get_user_model(); print(\"admins=\", list(U.objects.filter(role=\"admin\").order_by(\"id\").values_list(\"first_name\",\"last_name\",\"email\",\"employee_id\"))); print(\"employees=\", list(U.objects.filter(role=\"employee\").order_by(\"id\").values_list(\"first_name\",\"last_name\",\"email\",\"employee_id\")[:20]))"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-user-normalization-script",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"scripts/verify_user_normalization.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-user-normalization-script-2",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"scripts/verify_user_normalization.py"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "apply-indian-leave-policy",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"apply_indian_leave_policy",
+				"--reset-balances"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-indian-leave-policy",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"manage.py",
+				"shell",
+				"-c",
+				"from leaves.models import LeaveType; print(list(LeaveType.objects.order_by('name').values_list('name','default_balance_days','accrual_per_month_days')))"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-leave-policy-script",
+			"type": "shell",
+			"command": "d:\\Employee-Leave-Management-System\\.venv\\Scripts\\python.exe",
+			"args": [
+				"scripts/verify_leave_policy.py"
+			],
+			"isBackground": false
+		}
+	]
+}

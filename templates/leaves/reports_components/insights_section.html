@@ -1,0 +1,56 @@
+<section class="ems-card ems-mt-18" aria-label="Insights and analytics">
+  <h3 class="ems-h3-tight">Insights & Analytics</h3>
+  <div class="ems-insights-grid">
+    <article class="ems-insight-card" title="Average number of days per leave request">
+      <div class="ems-my-stat-label">Average Leave Duration</div>
+      <div class="ems-insight-value" id="insightAvgDuration">--</div>
+    </article>
+    <article class="ems-insight-card" title="Leave type with maximum requests">
+      <div class="ems-my-stat-label">Most Used Leave Type</div>
+      <div class="ems-insight-value" id="insightMostUsedType">--</div>
+    </article>
+    <article class="ems-insight-card" title="Month with highest leave volume">
+      <div class="ems-my-stat-label">Peak Leave Month</div>
+      <div class="ems-insight-value" id="insightPeakMonth">--</div>
+    </article>
+    <article class="ems-insight-card" title="Employee with highest leave requests">
+      <div class="ems-my-stat-label">Most Frequent Applicant</div>
+      <div class="ems-insight-value" id="insightTopApplicant">--</div>
+    </article>
+    <article class="ems-insight-card" title="Approved requests divided by total requests">
+      <div class="ems-my-stat-label">Approval Rate</div>
+      <div class="ems-insight-value" id="insightApprovalRate">--%</div>
+    </article>
+    <article class="ems-insight-card" title="Rejected requests divided by total requests">
+      <div class="ems-my-stat-label">Rejection Rate</div>
+      <div class="ems-insight-value" id="insightRejectionRate">--%</div>
+    </article>
+    <article class="ems-insight-card" title="Used leave days against total leave capacity">
+      <div class="ems-my-stat-label">Leave Utilization</div>
+      <div class="ems-insight-value" id="insightUtilization">--%</div>
+    </article>
+  </div>
+  <div id="insightsError" class="ems-alert-error-sm ems-mt-8 hidden"></div>
+
+  <div class="ems-mt-18">
+    <h4 class="ems-analytics-chart-title">Top 5 Employees by Leave Count</h4>
+    <div class="ems-table-wrap">
+      <table class="ems-table" aria-label="Top employees table">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Employee ID</th>
+            <th>Leave Count</th>
+            <th>Leave Days</th>
+          </tr>
+        </thead>
+        <tbody id="topEmployeesTableBody">
+          <tr>
+            <td colspan="4" class="muted">Loading...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="topEmployeesError" class="ems-alert-error-sm ems-mt-8 hidden"></div>
+  </div>
+</section>

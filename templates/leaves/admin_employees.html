@@ -1,0 +1,433 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Management - LeaveMS</title>
+    <link rel="stylesheet" href="{% static 'css/employee_saas.css' %}" />
+  </head>
+  <body>
+    <div class="ems-shell">
+      <aside class="ems-sidebar" aria-label="Admin navigation">
+        <div class="ems-brand">
+          <div class="ems-brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ems-brand-title">LeaveMS</div>
+            <div class="ems-brand-subtitle">HR Admin Portal</div>
+          </div>
+        </div>
+
+        <ul class="ems-nav">
+          <li>
+            <a href="{% url 'admin_dashboard' %}" class="{% if active_page == 'dashboard' %}active{% endif %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="3.5" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13" y="13" width="7.5" height="7.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_employees' %}" class="{% if active_page == 'employees' %}active{% endif %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="8" cy="9" r="2.8" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="16" cy="10" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M3.8 18.5c.8-2.3 2.8-3.7 4.8-3.7s4 1.4 4.8 3.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M13 18.5c.6-1.8 2.1-2.9 3.6-2.9 1.4 0 2.8 1.1 3.5 2.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Employees</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_approvals' %}" class="{% if active_page == 'approvals' %}active{% endif %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Approvals</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_calendar' %}" class="{% if active_page == 'calendar' %}active{% endif %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Leave Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'admin_reports' %}" class="{% if active_page == 'reports' %}active{% endif %}">
+              <span class="ems-nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 19.5h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="m7 14 3-3 2.5 2.5L17 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="ems-main">
+        <div class="ems-topbar">
+          <div>
+            <div class="ems-top-title" style="font-size:24px; font-weight:900;">Employee Management</div>
+            <div class="ems-top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Admin' }}" data-role-id="{{ role_id|default:'N/A' }}">{{ greeting_line|default:"Welcome!" }}</div>
+          </div>
+          <div class="ems-top-icons" aria-hidden="true">
+            <div class="ems-icon-btn" title="Notifications" data-notification-bell>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22c1.1 0 2-.9 2-2H10c0 1.1.9 2 2 2Z" fill="#1E3A8A"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" fill="#1E3A8A" opacity="0.15"/>
+                <path d="M18 16v-5c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 1 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2Z" stroke="#1E3A8A" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div class="ems-profile-menu" aria-label="Admin profile menu">
+              <button type="button" class="ems-profile-trigger" id="adminProfileTrigger" aria-expanded="false" aria-haspopup="menu">
+                <span class="ems-nav-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="ems-profile-meta">
+                  <span class="ems-profile-name">{{ username }}</span>
+                  <span class="ems-profile-role">Admin</span>
+                </span>
+              </button>
+              <div id="adminProfileMenu" class="ems-profile-dropdown hidden" role="menu">
+                <a href="{% url 'admin_profile' %}" class="ems-profile-item" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 20c1-3.1 3.7-5 6.5-5s5.5 1.9 6.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Profile</span></a>
+                <div style="height:1px; background:rgba(11,46,87,0.08); margin:6px 0;"></div>
+                <a href="{% url 'logout' %}" class="ems-profile-item" style="color:#c2410c; font-weight:700;" role="menuitem"><span class="ems-nav-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 4.5h3.5A1.5 1.5 0 0 1 19 6v12a1.5 1.5 0 0 1-1.5 1.5H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 8.5 5.5 12 10 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Logout</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ems-content">
+          {% if messages %}
+            <section class="ems-card" style="margin-bottom:14px;">
+              {% for message in messages %}
+                <div style="padding:8px 0; font-weight:800; color:{% if message.tags == 'success' %}#0a6b4d{% elif message.tags == 'error' %}#9f2f3a{% else %}rgba(11,46,87,0.78){% endif %};">{{ message }}</div>
+              {% endfor %}
+            </section>
+          {% endif %}
+
+          <section class="ems-my-summary-grid" aria-label="Employee summary">
+            <article class="ems-card ems-my-stat-card"><div class="ems-my-stat-label">Total Employees</div><div class="ems-my-stat-value">{{ total_employees }}</div></article>
+            <article class="ems-card ems-my-stat-card"><div class="ems-my-stat-label">Managers</div><div class="ems-my-stat-value">{{ managers }}</div></article>
+            <article class="ems-card ems-my-stat-card"><div class="ems-my-stat-label">Developers</div><div class="ems-my-stat-value">{{ developers }}</div></article>
+            <article class="ems-card ems-my-stat-card"><div class="ems-my-stat-label">Office Locations</div><div class="ems-my-stat-value">{{ offices }}</div></article>
+          </section>
+
+          <section class="ems-card" style="margin-top:14px;" id="addEmployeeCard" aria-label="Add employee">
+            <h3 style="margin:0 0 10px;">Add Employee</h3>
+            <form method="post" action="{% url 'admin_employees' %}" class="ems-my-filters" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="create" />
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Work Email</label>
+                <input class="ems-input" type="email" name="email" placeholder="name@company.com" required />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Temporary Password</label>
+                <input class="ems-input" type="password" name="password" placeholder="Min 8 characters" required minlength="8" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Employee ID</label>
+                <input class="ems-input" type="text" name="employee_id" placeholder="EMP001" required />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">First Name</label>
+                <input class="ems-input" type="text" name="first_name" placeholder="First Name" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Last Name</label>
+                <input class="ems-input" type="text" name="last_name" placeholder="Last Name" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Designation</label>
+                <input class="ems-input" type="text" name="designation" placeholder="Designation" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Office Location</label>
+                <input class="ems-input" type="text" name="office_location" placeholder="Office Location" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Date Of Birth</label>
+                <input class="ems-input" type="date" name="date_of_birth" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Joining Date</label>
+                <input class="ems-input" type="date" name="date_joined_company" />
+              </div>
+              <div style="display:flex; align-items:flex-end;">
+                <button type="submit" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:150px;">Create Employee</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="ems-card" style="margin-top:14px;" aria-label="Employee list">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <h3 style="margin:0;">Employee List</h3>
+                <div style="font-size:12px; color:rgba(11,46,87,0.62); font-weight:800; margin-top:2px;">Newest added employees appear first.</div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button type="button" id="toggleEmployeeListBtn" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:140px;" aria-expanded="false" aria-controls="employeeListPanel">Show Employee List</button>
+                <form method="get" action="{% url 'admin_employees' %}" style="display:flex; gap:8px; align-items:center;">
+                  <input class="ems-input" style="width:250px;" type="text" name="search" value="{{ search_query }}" placeholder="Search name, ID, designation, office" />
+                  <button type="submit" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:90px;">Search</button>
+                  <a href="{% url 'admin_employees' %}" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:90px; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Reset</a>
+                </form>
+              </div>
+            </div>
+
+            <div id="employeeListPanel" class="ems-table-wrap hidden" style="margin-top:12px; border:1px solid rgba(11,46,87,0.08); border-radius:14px; padding:8px; max-height:540px; overflow:auto; background:rgba(255,255,255,0.96);">
+              <table class="ems-table" aria-label="Employee management table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Employee ID</th>
+                    <th>Email</th>
+                    <th>Designation</th>
+                    <th>Office</th>
+                    <th>DOB</th>
+                    <th>Joining Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for emp in employees %}
+                    <tr>
+                      <td>{{ emp.name }}</td>
+                      <td>{{ emp.employee_id|default:"-" }}</td>
+                      <td>{{ emp.email|default:"-" }}</td>
+                      <td>{{ emp.designation|default:"-" }}</td>
+                      <td>{{ emp.office_location|default:"-" }}</td>
+                      <td>{% if emp.date_of_birth %}{{ emp.date_of_birth|date:'d M Y' }}{% else %}-{% endif %}</td>
+                      <td>{% if emp.date_joined_company %}{{ emp.date_joined_company|date:'d M Y' }}{% else %}-{% endif %}</td>
+                      <td>
+                        {% if emp.is_active %}
+                          <span class="ems-badge active">Active</span>
+                        {% else %}
+                          <span class="ems-badge rejected">Inactive</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          class="ems-secondary-btn js-open-employee-edit"
+                          style="margin-top:0; width:auto; min-width:90px;"
+                          data-record-id="{{ emp.id }}"
+                          data-email="{{ emp.email|default:'' }}"
+                          data-first-name="{{ emp.first_name|default:'' }}"
+                          data-last-name="{{ emp.last_name|default:'' }}"
+                          data-employee-code="{{ emp.employee_id|default:'' }}"
+                          data-designation="{{ emp.designation|default:'' }}"
+                          data-office-location="{{ emp.office_location|default:'' }}"
+                          data-dob="{% if emp.date_of_birth %}{{ emp.date_of_birth|date:'Y-m-d' }}{% endif %}"
+                          data-joined="{% if emp.date_joined_company %}{{ emp.date_joined_company|date:'Y-m-d' }}{% endif %}"
+                        >
+                          Edit
+                        </button>
+                        <form method="post" action="{% url 'admin_employees' %}" style="margin-top:8px;" onsubmit="return confirm('Deactivate this employee?');">
+                          {% csrf_token %}
+                          <input type="hidden" name="action" value="delete" />
+                          <input type="hidden" name="record_id" value="{{ emp.id }}" />
+                          <button type="submit" class="ems-danger-btn" style="margin-top:0; width:auto; min-width:90px;">Delete</button>
+                        </form>
+                      </td>
+                    </tr>
+                  {% empty %}
+                    <tr>
+                      <td colspan="9" style="text-align:center; color:rgba(11,46,87,0.62);">No employees found.</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="employeeEditModal" class="ems-modal-overlay hidden" aria-hidden="true">
+          <div class="ems-modal" role="dialog" aria-modal="true" aria-labelledby="employeeEditModalTitle" style="width:min(760px, 96vw); max-height:84vh; overflow:auto;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <div id="employeeEditModalTitle" class="ems-modal-title">Edit Employee</div>
+                <div class="ems-modal-details" style="margin-top:4px;">Update profile details, DOB and joining date.</div>
+              </div>
+              <button type="button" id="closeEmployeeEditModal" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:96px;">Close</button>
+            </div>
+
+            <form method="post" action="{% url 'admin_employees' %}" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-top:12px;">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="edit" />
+              <input type="hidden" id="editRecordId" name="record_id" />
+
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Work Email</label>
+                <input id="editEmail" class="ems-input" type="email" name="email" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Employee ID</label>
+                <input id="editEmployeeCode" class="ems-input" type="text" name="employee_id" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">First Name</label>
+                <input id="editFirstName" class="ems-input" type="text" name="first_name" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Last Name</label>
+                <input id="editLastName" class="ems-input" type="text" name="last_name" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Designation</label>
+                <input id="editDesignation" class="ems-input" type="text" name="designation" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Office Location</label>
+                <input id="editOfficeLocation" class="ems-input" type="text" name="office_location" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Date Of Birth</label>
+                <input id="editDob" class="ems-input" type="date" name="date_of_birth" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:800; color:rgba(11,46,87,0.7); margin-bottom:6px;">Joining Date</label>
+                <input id="editJoined" class="ems-input" type="date" name="date_joined_company" />
+              </div>
+
+              <div style="grid-column:1 / -1; display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+                <button type="button" id="cancelEmployeeEditModal" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:96px;">Cancel</button>
+                <button type="submit" class="ems-secondary-btn" style="margin-top:0; width:auto; min-width:120px;">Save Changes</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const profileTrigger = document.getElementById("adminProfileTrigger");
+        const profileMenu = document.getElementById("adminProfileMenu");
+        const addEmployeeCard = document.getElementById("addEmployeeCard");
+        const showAdd = {{ show_add|yesno:"true,false" }};
+        const toggleEmployeeListBtn = document.getElementById("toggleEmployeeListBtn");
+        const employeeListPanel = document.getElementById("employeeListPanel");
+        const hasSearchQuery = {{ search_query|yesno:"true,false" }};
+        const editModal = document.getElementById("employeeEditModal");
+        const closeEditBtn = document.getElementById("closeEmployeeEditModal");
+        const cancelEditBtn = document.getElementById("cancelEmployeeEditModal");
+        const editInputs = {
+          recordId: document.getElementById("editRecordId"),
+          email: document.getElementById("editEmail"),
+          firstName: document.getElementById("editFirstName"),
+          lastName: document.getElementById("editLastName"),
+          employeeCode: document.getElementById("editEmployeeCode"),
+          designation: document.getElementById("editDesignation"),
+          officeLocation: document.getElementById("editOfficeLocation"),
+          dob: document.getElementById("editDob"),
+          joined: document.getElementById("editJoined"),
+        };
+
+        function setEditModal(open) {
+          if (!editModal) return;
+          editModal.classList.toggle("hidden", !open);
+          editModal.setAttribute("aria-hidden", open ? "false" : "true");
+        }
+
+        function setEmployeeListOpen(open) {
+          if (!employeeListPanel || !toggleEmployeeListBtn) return;
+          employeeListPanel.classList.toggle("hidden", !open);
+          toggleEmployeeListBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          toggleEmployeeListBtn.textContent = open ? "Hide Employee List" : "Show Employee List";
+        }
+
+        if (profileTrigger && profileMenu) {
+          profileTrigger.addEventListener("click", function (e) {
+            e.preventDefault();
+            const isHidden = profileMenu.classList.contains("hidden");
+            profileMenu.classList.toggle("hidden", !isHidden);
+            profileTrigger.setAttribute("aria-expanded", isHidden ? "true" : "false");
+          });
+          document.addEventListener("click", function (e) {
+            if (profileMenu.classList.contains("hidden")) return;
+            if (profileMenu.contains(e.target) || profileTrigger.contains(e.target)) return;
+            profileMenu.classList.add("hidden");
+            profileTrigger.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        if (showAdd && addEmployeeCard) {
+          addEmployeeCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        if (toggleEmployeeListBtn) {
+          toggleEmployeeListBtn.addEventListener("click", function () {
+            const currentlyOpen = employeeListPanel && !employeeListPanel.classList.contains("hidden");
+            setEmployeeListOpen(!currentlyOpen);
+          });
+        }
+        setEmployeeListOpen(hasSearchQuery);
+
+        document.querySelectorAll(".js-open-employee-edit").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            editInputs.recordId.value = btn.dataset.recordId || "";
+            editInputs.email.value = btn.dataset.email || "";
+            editInputs.firstName.value = btn.dataset.firstName || "";
+            editInputs.lastName.value = btn.dataset.lastName || "";
+            editInputs.employeeCode.value = btn.dataset.employeeCode || "";
+            editInputs.designation.value = btn.dataset.designation || "";
+            editInputs.officeLocation.value = btn.dataset.officeLocation || "";
+            editInputs.dob.value = btn.dataset.dob || "";
+            editInputs.joined.value = btn.dataset.joined || "";
+            setEditModal(true);
+          });
+        });
+
+        [closeEditBtn, cancelEditBtn].forEach(function (el) {
+          if (!el) return;
+          el.addEventListener("click", function () {
+            setEditModal(false);
+          });
+        });
+
+        if (editModal) {
+          editModal.addEventListener("click", function (e) {
+            if (e.target === editModal) setEditModal(false);
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            setEditModal(false);
+          }
+        });
+      })();
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/notifications.js' %}" defer></script>
+  </body>
+</html>

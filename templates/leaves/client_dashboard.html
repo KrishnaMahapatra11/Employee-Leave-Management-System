@@ -1,0 +1,154 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client Dashboard - Employee Leave Management</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Employee navigation">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M8 3.5v3M16 3.5v3M3 9.5h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            LeaveMS
+            <div class="nav-muted">Employee Leave Management</div>
+          </div>
+        </div>
+
+        <ul class="nav">
+          <li>
+            <a href="{% url 'client_dashboard' %}">
+              <span aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 10.5 12 3l9 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M5.5 9.5V20h13V9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#employeePanel">
+              <span aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Apply Leave</span>
+            </a>
+          </li>
+          <li>
+            <a href="#requestsContainer">
+              <span aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="5" y="3" width="14" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>My Requests</span>
+            </a>
+          </li>
+          <li>
+            <a href="#balancesContainer">
+              <span aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 12h18M7 6h10M6 18h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span>Leave Balance</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <div class="user-pill">
+            <div class="name">{{ username }}</div>
+            <div class="role">role: {{ role }}</div>
+          </div>
+          <a class="logout-link" href="{% url 'logout' %}">Logout</a>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="topbar">
+          <div>
+            <div class="top-title">Employee Dashboard</div>
+            <div class="top-subtitle" data-live-greeting="true" data-greeting-name="{{ greeting_name|default:username }}" data-role-label="{{ role_label|default:'Employee' }}" data-role-id="{{ role_id|default:'N/A' }}">
+              {{ greeting_line|default:"Welcome!" }}
+            </div>
+          </div>
+        </div>
+
+      <form id="csrfForm" style="display:none">{% csrf_token %}</form>
+
+      <div id="errorBanner" class="banner hidden"></div>
+
+      <section id="employeePanel" class="panel hidden" aria-label="Employee actions">
+        <h2>Request Leave</h2>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Leave Balances</h3>
+            <div id="balancesContainer" class="muted">Loading balances...</div>
+          </div>
+
+          <div class="card">
+            <h3>New Request</h3>
+            <form id="requestForm">
+              <label for="leaveTypeSelect">Leave Type</label>
+              <select id="leaveTypeSelect" required></select>
+
+              <label for="startDate">Start Date</label>
+              <input id="startDate" type="date" required />
+
+              <label for="endDate">End Date</label>
+              <input id="endDate" type="date" required />
+
+              <label for="reason">Reason</label>
+              <textarea id="reason" rows="4" required></textarea>
+
+              <button type="submit" class="primary">Apply Leave</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>My Requests</h3>
+          <div id="requestsContainer" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Leave Calendar</h2>
+        <div class="calendar-controls">
+          <button id="prevMonth" type="button">Prev</button>
+          <div class="calendar-title">
+            <span id="monthLabel"></span>
+          </div>
+          <button id="nextMonth" type="button">Next</button>
+        </div>
+        <div id="calendar" class="calendar"></div>
+        <div id="legend" class="legend"></div>
+        <div class="calendar-help muted">Approved leave days are highlighted.</div>
+      </section>
+      </main>
+    </div>
+
+    <script>
+      window.APP = { role: "{{ role }}" };
+    </script>
+    <script src="{% static 'js/live_greeting.js' %}" defer></script>
+    <script src="{% static 'js/app.js' %}" defer></script>
+  </body>
+</html>
+
