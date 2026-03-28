@@ -37,9 +37,10 @@ def _split_csv_hosts(raw_hosts):
     return [h.strip() for h in raw_hosts.split(",") if h.strip()]
 
 
-ALLOWED_HOSTS = _split_csv_hosts(
-    os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver")
-)
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get(
+    "DJANGO_ALLOWED_HOSTS",
+    "127.0.0.1,localhost,testserver,employee-leave-ms.onrender.com"
+).split(",") if h.strip()]
 
 render_external_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
 if render_external_host and render_external_host not in ALLOWED_HOSTS:
