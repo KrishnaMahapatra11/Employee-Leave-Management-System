@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 import os
+from urllib.parse import urlsplit
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -30,7 +31,20 @@ SECRET_KEY = os.environ.get(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() not in {"false", "0", "no"}
 
-ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver").split(",") if h]
+def _split_csv_hosts(raw_hosts):
+    return [h.strip() for h in raw_hosts.split(",") if h.strip()]
+
+
+ALLOWED_HOSTS = _split_csv_hosts(
+    os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver")
+)
+
+# Vercel sets VERCEL_URL like "my-app.vercel.app"; include it automatically.
+vercel_url = os.environ.get("VERCEL_URL", "").strip()
+if vercel_url:
+    vercel_host = urlsplit(f"https://{vercel_url}").netloc.split(":")[0]
+    if vercel_host and vercel_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(vercel_host)
 
 
 # Application definition
