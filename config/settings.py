@@ -14,6 +14,8 @@ import os
 from urllib.parse import urlsplit
 from pathlib import Path
 
+import dj_database_url
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -38,6 +40,10 @@ def _split_csv_hosts(raw_hosts):
 ALLOWED_HOSTS = _split_csv_hosts(
     os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost,testserver")
 )
+
+render_external_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+if render_external_host and render_external_host not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(render_external_host)
 
 # Vercel sets VERCEL_URL like "my-app.vercel.app"; include it automatically.
 vercel_url = os.environ.get("VERCEL_URL", "").strip()
@@ -69,6 +75,7 @@ AUTHENTICATION_BACKENDS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -104,11 +111,19 @@ DATABASES = {
     "default": {},
 }
 
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+if DATABASE_URL:
+    DATABASES["default"] = dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=600,
+        ssl_require=not DEBUG,
+    )
+
 # Prefer MySQL if credentials are provided via environment variables.
 # Required env vars:
 # - MYSQL_DB_NAME, MYSQL_USER, MYSQL_PASSWORD, MYSQL_HOST, MYSQL_PORT (optional)
 MYSQL_DB_NAME = os.environ.get("MYSQL_DB_NAME")
-if MYSQL_DB_NAME:
+if MYSQL_DB_NAME and not DATABASES.get("default"):
     # Allow using `pymysql` as a MySQLdb replacement if mysqlclient isn't installed.
     try:
         import pymysql  # type: ignore
@@ -128,12 +143,13 @@ if MYSQL_DB_NAME:
         }
     }
 else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+    if not DATABASES.get("default"):
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.sqlite3",
+                "NAME": BASE_DIR / "db.sqlite3",
+            }
         }
-    }
 
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/employee/dashboard/"
@@ -178,7 +194,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 # Directory where collectstatic writes files for production serving.
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -186,6 +202,16 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+
+if not DEBUG:
+    STORAGES = {
+        "default": {
+            "BACKEND": "django.core.files.storage.FileSystemStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        },
+    }
 
 # Default primary key type for models that don't specify one.
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
